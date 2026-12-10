@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referências | As imagens e suas mensagens</title>
+    <meta name="description" content="Referências de semiótica da imagem para comunicação e relações públicas: bibliografia básica, clássicos, semiótica social, lançamentos e pesquisa brasileira recente, com dados conferidos.">
+    <link rel="canonical" href="https://araujofamilia.github.io/guia-fontes-digitais/referencias-imagens-mensagens.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Artur Araujo">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://araujofamilia.github.io/guia-fontes-digitais/referencias-imagens-mensagens.html">
+    <meta property="og:title" content="Referências | As imagens e suas mensagens">
+    <meta property="og:description" content="Referências de semiótica da imagem para comunicação e relações públicas: bibliografia básica, clássicos, semiótica social, lançamentos e pesquisa brasileira recente, com dados conferidos.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Referências | As imagens e suas mensagens">
+    <meta name="twitter:description" content="Referências de semiótica da imagem para comunicação e relações públicas: bibliografia básica, clássicos, semiótica social, lançamentos e pesquisa brasileira recente, com dados conferidos.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #EEEEEE;
+            --card: #FFFFFF;
+            --ink: #12141C;
+            --muted: #5A6474;
+            --accent: #8C3B2A;
+            --accent-strong: #6E2C1F;
+            --accent-soft: #F6E9E5;
+            --line: #D6D6D6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 0.55em;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 0.35em;
+            vertical-align: text-bottom;
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cursor { animation: none; }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 660px;
+        }
+
+        .subtitle a, .intro a, footer a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            background: var(--card);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .hit-counter-inline {
+            margin-left: 0.4rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hit-counter-inline img {
+            vertical-align: middle;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            max-width: 200px;
+        }
+
+        .intro {
+            margin-bottom: 1.5rem;
+            max-width: 720px;
+        }
+
+        .toolbar {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+        }
+
+        #search-input::placeholder {
+            color: #9AA5B1;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 119, 110, 0.15);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .chip:focus-visible, a:focus-visible, .back-to-top:focus-visible {
+            outline: 3px solid rgba(0, 119, 110, 0.4);
+            outline-offset: 2px;
+        }
+
+        .grupo {
+            margin-bottom: 3rem;
+        }
+
+        .grupo h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .grupo-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .caso {
+            background: var(--card);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .caso:target {
+            box-shadow: 0 0 0 3px rgba(0, 119, 110, 0.28);
+        }
+
+        .caso h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 0.8rem;
+        }
+
+        .caso p {
+            margin-bottom: 0.8rem;
+        }
+
+        .case-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .case-meta a, .case-sources a, .caso p a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .case-meta a:hover, .case-sources a:hover, .caso p a:hover, .subtitle a:hover, .intro a:hover, footer a:hover {
+            color: var(--accent);
+        }
+
+        .caso .case-sources {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+        }
+
+        .fecho {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top:hover {
+            opacity: 0.85;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+        .leia-tambem, .autor { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .leia-tambem { border-left: 3px solid var(--accent); }
+        .leia-tambem .rotulo, .autor .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .leia-tambem h3, .autor h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .leia-tambem p, .autor p { margin-bottom: 0.8rem; }
+        .leia-tambem p:last-child, .autor p:last-child { margin-bottom: 0; }
+        .leia-tambem a, .autor a, .meta a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .leia-tambem a:hover, .autor a:hover, .meta a:hover { color: var(--accent); }
+
+    
+        .ver-imagem { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin:0.6rem 0 1rem; font-size:0.85rem; }
+        .ver-imagem span { font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+        .ver-imagem a { display:inline-block; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent); border-radius:999px; padding:0.25rem 0.8rem; text-decoration:none; font-weight:500; }
+        .ver-imagem a:hover { background:var(--accent); color:#fff; }
+        .fotos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.8rem; margin:0.8rem 0 1.2rem; }
+        .fotos figure, figure.diagrama { margin:0; }
+        .fotos img { width:100%; height:220px; object-fit:cover; border-radius:6px; border:1px solid var(--line); display:block; background:var(--line); }
+        figure.diagrama { margin:1rem 0 1.2rem; }
+        .fotos figcaption, figure.diagrama figcaption { font-size:0.78rem; color:var(--muted); margin-top:0.35rem; line-height:1.4; }
+        .fotos figcaption a { color:var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tagline">Referências · semiótica da imagem<span class="cursor" aria-hidden="true"></span></div>
+            <h1>As imagens e suas mensagens: referências</h1>
+            <p class="subtitle">Livros e artigos de semiótica da imagem para relações públicas e comunicação, da bibliografia básica aos lançamentos, com os dados conferidos em página de editora, de periódico ou de catálogo. Acompanha os <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/guia-fontes-digitais/casos-imagens-mensagens.html">casos comentados</a>.</p>
+            <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 10 de dezembro de 2026 · edição piloto</div>
+            <div class="changelog">
+                <span class="changelog-label">O que mudou</span>
+                10 de dezembro de 2026: primeira edição, com 19 referências em cinco grupos: bibliografia básica, clássicos, semiótica social e comunicação visual, lançamentos de 2025 a 2027 e pesquisa brasileira recente.
+                <span class="hit-counter-inline">
+                    <img src="https://hits.sh/araujofamilia.github.io/guia-fontes-digitais/referencias-imagens-mensagens.svg?style=flat-square&amp;label=leituras&amp;color=0e1420&amp;labelColor=8c3b2a" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
+                </span>
+            </div>
+            <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-refs">...</div><div class="stat-label">Referências</div></div><div class="stat"><div class="stat-number" id="stat-livros">...</div><div class="stat-label">Livros</div></div><div class="stat"><div class="stat-number" id="stat-recentes">...</div><div class="stat-label">Publicadas desde 2024</div></div></div>
+        </header>
+
+        <main>
+            <p class="intro">Seleção feita a partir de busca em bases abertas, catálogos e páginas de editoras. Uma obra só entra com título, autoria e edição conferidos; o que não foi possível confirmar vem sinalizado na própria entrada. Os livros foram listados, não reproduzidos: a leitura é na edição original ou em biblioteca. A lista é uma edição piloto e cresce à medida que novas obras são verificadas.</p>
+
+            <div class="toolbar" role="search">
+                <input type="text" id="search-input" placeholder="Buscar por autor, conceito ou palavra" aria-label="Buscar">
+                <div class="chips" id="chips" aria-label="Filtrar por tipo"></div>
+            </div>
+            <div id="no-results" class="no-results hidden">Nada corresponde à busca e ao filtro escolhidos. Apague a busca ou escolha Todos.</div>
+
+            <section class="grupo">
+                <h2>Bibliografia básica</h2>
+                <p class="grupo-desc">As três obras de partida, as mesmas da bibliografia básica da disciplina de análise de imagem do curso de Relações Públicas da PUC-Campinas. Dados conferidos em resenha, catálogo ou página de livraria em 10 de dezembro de 2026.</p>
+                <article class="caso" id="ref-joly" data-tipo="Livro" data-ano="1996">
+                    <div class="case-meta">Livro · método de análise · imagem fixa</div>
+                    <h3>JOLY, Martine. <em>Introdução à análise da imagem</em>. Campinas: Papirus, 1996. 152 p.</h3>
+                    <p>Manual de análise da mensagem visual fixa (fotografia, cartaz, anúncio, pintura), com um roteiro que parte da descrição, separa os signos plásticos dos icônicos e dos linguísticos e trata a imagem como mensagem para outro. Traz a análise de um anúncio passo a passo e um capítulo sobre a relação entre imagem e palavra. O original francês é de 1994 (Nathan). O ano da primeira edição brasileira diverge entre fontes: 1996 no edital da disciplina, 1997 em resenha da UFRJ.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://revistas.ufrj.br/index.php/interfaces/article/view/32472">Resenha na revista InterFACES (UFRJ)</a></p>
+                </article>
+                <article class="caso" id="ref-santaella-oque" data-tipo="Livro" data-ano="1983">
+                    <div class="case-meta">Livro · introdução · semiótica peirceana</div>
+                    <h3>SANTAELLA, Lucia. <em>O que é semiótica</em>. São Paulo: Brasiliense, 1983. (Coleção Primeiros Passos, 103).</h3>
+                    <p>Introdução curta à semiótica, com ênfase na fenomenologia de Peirce (primeiridade, secundidade, terceiridade) e na divisão dos signos em ícone, índice e símbolo. É a porta de entrada mais usada no Brasil para quem nunca leu semiótica.</p>
+                </article>
+                <article class="caso" id="ref-santaella-aplicada" data-tipo="Livro" data-ano="2017">
+                    <div class="case-meta">Livro · método · semiótica peirceana aplicada</div>
+                    <h3>SANTAELLA, Lucia. <em>Semiótica aplicada</em>. 2. ed. São Paulo: Cengage Learning, 2017. 244 p. ISBN 978-85-221-2642-2.</h3>
+                    <p>Mostra, com exemplos, como aplicar a semiótica de Peirce à análise de peças de comunicação: o percurso vai do fundamento do signo à relação com o objeto e aos efeitos interpretativos. A primeira edição é de 2002; a segunda traz três capítulos inéditos. As livrarias divergem quanto ao ano da segunda edição (2017 ou 2018).</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.martinsfontespaulista.com.br/semiotica-aplicada-848472/p">Ficha da 2ª edição (Martins Fontes Paulista)</a></p>
+                </article>
+            </section>
+
+            <section class="grupo">
+                <h2>Clássicos</h2>
+                <p class="grupo-desc">Obras de consulta para quem lê imagem em comunicação, publicidade e fotografia.</p>
+                <article class="caso" id="ref-barthes-retorica" data-tipo="Capítulo" data-ano="1964">
+                    <div class="case-meta">Ensaio · clássico · imagem publicitária</div>
+                    <h3>BARTHES, Roland. A retórica da imagem. In: BARTHES, Roland. <em>O óbvio e o obtuso</em>. Rio de Janeiro: Nova Fronteira, 1990.</h3>
+                    <p>O ensaio de 1964, publicado originalmente na revista <em>Communications</em>, analisa um anúncio de massas e separa a mensagem linguística, a imagem denotada e a imagem conotada. Daí vêm as noções de ancoragem e de revezamento entre texto e imagem, ainda hoje o ponto de partida para ler legenda, título e foto em conjunto.</p>
+                </article>
+                <article class="caso" id="ref-barthes-camara" data-tipo="Livro" data-ano="1980">
+                    <div class="case-meta">Livro · clássico · fotografia</div>
+                    <h3>BARTHES, Roland. <em>A câmara clara</em>: nota sobre a fotografia. Tradução de Júlio Castañon Guimarães. Rio de Janeiro: Nova Fronteira, 1984.</h3>
+                    <p>Último livro publicado em vida por Barthes (original de 1980). Propõe a distinção entre <em>studium</em>, o interesse cultural pela foto, e <em>punctum</em>, o detalhe que fere quem olha, e discute a fotografia como certificado de que algo esteve diante da câmera.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.martinsfontespaulista.com.br/a-camara-clara-1008690/p">Ficha (Martins Fontes Paulista)</a></p>
+                </article>
+                <article class="caso" id="ref-sontag-dor" data-tipo="Livro" data-ano="2003">
+                    <div class="case-meta">Livro · ensaio · imagem do sofrimento</div>
+                    <h3>SONTAG, Susan. <em>Diante da dor dos outros</em>. Tradução de Rubens Figueiredo. São Paulo: Companhia das Letras. Nova edição de 2025, 112 p., ISBN 978-85-359-3934-7.</h3>
+                    <p>Ensaio de 2003 sobre a representação da guerra e do sofrimento, de Goya ao 11 de Setembro: discute se essas imagens mobilizam, anestesiam ou viram espetáculo. É a referência de base para o debate sobre fotografia documental e estetização da dor.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.companhiadasletras.com.br/livro/9788535939347/diante-da-dor-dos-outros-nova-edicao">Página da editora</a></p>
+                </article>
+                <article class="caso" id="ref-santaella-noth-imagem" data-tipo="Livro" data-ano="1998">
+                    <div class="case-meta">Livro · teoria · imagem e semiótica</div>
+                    <h3>SANTAELLA, Lucia; NÖTH, Winfried. <em>Imagem</em>: cognição, semiótica, mídia. São Paulo: Iluminuras, 1998. ISBN 978-85-7321-056-9.</h3>
+                    <p>Fundamentos de uma ciência da imagem a partir da semiótica peirceana, com capítulos sobre imagem e contexto, palavra e imagem, e os paradigmas pré-fotográfico, fotográfico e pós-fotográfico. Há reimpressões posteriores (uma resenha cita a de 2001).</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.martinsfontespaulista.com.br/imagem-112974/p">Ficha (Martins Fontes Paulista)</a></p>
+                </article>
+                <article class="caso" id="ref-santaella-noth-publicidade" data-tipo="Livro" data-ano="2010">
+                    <div class="case-meta">Livro · aplicação · publicidade</div>
+                    <h3>SANTAELLA, Lucia; NÖTH, Winfried. <em>Estratégias semióticas da publicidade</em>. São Paulo: Cengage Learning, 2010. ISBN 978-85-221-0882-4.</h3>
+                    <p>Aplica a semiótica à publicidade e ao consumo, com análise de peças e das estratégias com que a marca constrói sentido. É a ponte mais direta entre a bibliografia básica e o trabalho de relações públicas e de marca.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.estantevirtual.com.br/livro/estrategias-semioticas-da-publicidade-00U-5064-000-BK">Ficha (Estante Virtual)</a></p>
+                </article>
+            </section>
+
+            <section class="grupo">
+                <h2>Semiótica social e comunicação visual</h2>
+                <p class="grupo-desc">Obras que ligam a análise de imagem ao contexto social, às mídias digitais e às marcas. Dados conferidos em página de editora ou catálogo em 10 de dezembro de 2026.</p>
+                <article class="caso" id="ref-kress" data-tipo="Livro" data-ano="2021">
+                    <div class="case-meta">Livro · 3ª edição · gramática do design visual</div>
+                    <h3>KRESS, Gunther; VAN LEEUWEN, Theo. <em>Reading Images</em>: The Grammar of Visual Design. 3. ed. Abingdon: Routledge, 2021. ISBN 978-0-415-67257-3 (brochura).</h3>
+                    <p>Propõe uma gramática da imagem: como ela representa ações e conceitos, como se dirige a quem olha (olhar, distância, ângulo), como sinaliza o grau de realidade e como a composição organiza a informação. A terceira edição acrescenta visualização de dados e exemplos de mídias digitais.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.routledge.com/Reading-Images-The-Grammar-of-Visual-Design/Kress-Leeuwen/p/book/9780415672573">Página da editora (Routledge)</a></p>
+                </article>
+                <article class="caso" id="ref-aiello-parry" data-tipo="Livro" data-ano="2020">
+                    <div class="case-meta">Livro · comunicação visual · identidade, política e consumo</div>
+                    <h3>AIELLO, Giorgia; PARRY, Katy. <em>Visual Communication</em>: Understanding Images in Media Culture. London: SAGE, 2020. ISBN 978-1-4129-6224-7.</h3>
+                    <p>Manual em três partes (identidades, política, mercadorias) que combina semiótica, análise de conteúdo e análise multimodal. Os capítulos sobre imagem de políticos, protesto, publicidade e marcas como experiência visual são os mais próximos de relações públicas. A editora lista a obra como de novembro de 2019; os catálogos registram 2020.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://in.sagepub.com/en-in/sas/visual-communication/book245906">Página da editora (SAGE)</a></p>
+                </article>
+                <article class="caso" id="ref-chandler" data-tipo="Livro" data-ano="2025">
+                    <div class="case-meta">Livro · 5ª edição · introdução geral</div>
+                    <h3>CHANDLER, Daniel. <em>Semiotics</em>: The Basics. 5. ed. Abingdon: Routledge, 2025. 398 p. ISBN 978-1-041-01611-3 (brochura).</h3>
+                    <p>Introdução de referência em língua inglesa, revista a fundo na quinta edição (8 de agosto de 2025), com perspectivas estruturalista, pós-estruturalista, social e cognitiva e um capítulo de métodos. Útil para comparar as escolas que a bibliografia básica não cobre.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://www.routledge.com/Semiotics-The-Basics/Chandler/p/book/9781041016113">Página da editora (Routledge)</a></p>
+                </article>
+            </section>
+
+            <section class="grupo">
+                <h2>Lançamentos (2025 a 2027)</h2>
+                <p class="grupo-desc">Livros recentes ou anunciados. Os dados vêm das páginas de editora ou de catálogos; o que ainda não saiu está marcado.</p>
+                <article class="caso" id="ref-lagopoulos" data-tipo="Livro" data-ano="2025">
+                    <div class="case-meta">Livro · 2025 · semiótica greimasiana da imagem</div>
+                    <h3>LAGOPOULOS, Alexandros Ph.; BOKLUND-LAGOPOULOU, Karin; DONDERO, Maria Giulia; FONTANILLE, Jacques; KATSARIDOU, Maria Ilia; WALLDÉN, Rea. <em>Semiotics of Images</em>: The Analysis of Pictorial Texts. Berlin; Boston: De Gruyter Mouton, 2025. ISBN 978-3-11-099184-0.</h3>
+                    <p>Quadro unificado, na tradição de Greimas, para analisar imagem fixa (pintura, desenho, escultura, fotografia) e em movimento (cinema, animação, jogos digitais), com ênfase no plano da expressão e na sintaxe visual. Saiu em novembro de 2024 com data de 2025; a paginação diverge entre 437 e 453 páginas.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://punctum.gr/volume-11-issue-01-2025-humor-as-resemiotization/2025-0016/">Resenha de Tiziana Migliore (Punctum, 2025)</a></p>
+                </article>
+                <article class="caso" id="ref-danesi" data-tipo="Livro" data-ano="2026">
+                    <div class="case-meta">Livro · 2026 · nova edição · mídia</div>
+                    <h3>DANESI, Marcel. <em>Understanding Media Semiotics</em>. Nova edição. London: Bloomsbury, 2026. ISBN 978-1-350-57838-8 (brochura).</h3>
+                    <p>Introdução aos métodos semióticos para ler textos de mídia; a nova edição amplia a análise para redes sociais e novas mídias. O número da edição não aparece no anúncio consultado.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://linguistlist.org/issues/37/3699/">Anúncio na LINGUIST List</a></p>
+                </article>
+                <article class="caso" id="ref-bal" data-tipo="Livro" data-ano="2026">
+                    <div class="case-meta">Livro · 2026 · arte e curadoria</div>
+                    <h3>BAL, Mieke. <em>Curating Through Signs</em>: Semiotic Approaches to Contemporary Exhibition Practice. London: Bloomsbury, 2026. ISBN 978-1-350-60079-9 (capa dura).</h3>
+                    <p>Leva a semiótica à curadoria: como os signos e suas relações moldam a arte, a montagem de exposições e o ensino. Para os casos de artes plásticas e de exposição.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://linguistlist.org/issues/37/3723/">Anúncio na LINGUIST List</a></p>
+                </article>
+                <article class="caso" id="ref-aiello-parry-2" data-tipo="Livro" data-ano="2027">
+                    <div class="case-meta">Livro · 2ª edição · anunciada para 2027</div>
+                    <h3>AIELLO, Giorgia; PARRY, Katy. <em>Visual Communication</em>: Understanding Images in Media Culture. 2. ed. London: SAGE, 2027. ISBN 978-1-5296-9624-0 (brochura).</h3>
+                    <p>Segunda edição anunciada para janeiro (e-book) e fevereiro de 2027 (impresso), com 18 estudos de caso sobre ativismo, espetáculo político, marcas de estilo de vida e autorrepresentação digital. Ainda não publicada na data desta lista.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://collegepublishing.sagepub.com/products/visual-communication-2-289741">Página da editora (SAGE)</a></p>
+                </article>
+            </section>
+
+            <section class="grupo">
+                <h2>Pesquisa brasileira recente (2024 e 2025)</h2>
+                <p class="grupo-desc">Artigos em acesso aberto, conferidos na página do periódico.</p>
+                <article class="caso" id="ref-pompeu-sato" data-tipo="Artigo" data-ano="2024">
+                    <div class="case-meta">Artigo · 2024 · método peirceano para publicidade</div>
+                    <h3>POMPEU, Bruno; SATO, S. K. Publicidade contemporânea e semiótica peirceana: uma proposta metodológica. <em>MATRIZes</em>, São Paulo, v. 18, n. 1, p. 145-170, 2024. DOI 10.11606/issn.1982-8160.v18i1p145-170.</h3>
+                    <p>Propõe um mapa de análise da peça publicitária em três dimensões peirceanas (o signo, o objeto e o interpretante), pensado como guia conceitual e não como lista fechada. Serve de modelo para o trabalho de análise de campanha.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.11606/issn.1982-8160.v18i1p145-170">Artigo (MATRIZes, USP)</a></p>
+                </article>
+                <article class="caso" id="ref-gonsales" data-tipo="Artigo" data-ano="2024">
+                    <div class="case-meta">Artigo · 2024 · logotipos de instituições públicas</div>
+                    <h3>GONSALES, F. I. Os signos visuais de marca das instituições culturais de Belém às vésperas da COP30: uma análise semiótica peirceana. <em>Signos do Consumo</em>, São Paulo, v. 16, n. 1, p. 1-19, 2024. DOI 10.11606/issn.1984-5057.v16i1e224173.</h3>
+                    <p>Analisa os logotipos de 12 instituições culturais públicas de Belém e encontra problemas sintáticos, semânticos e pragmáticos, sobretudo o uso inconsistente da marca entre canais digitais e pontos físicos. Exemplo de semiótica aplicada a marca de instituição pública.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.11606/issn.1984-5057.v16i1e224173">Artigo (Signos do Consumo, USP)</a></p>
+                </article>
+                <article class="caso" id="ref-santaella-icone" data-tipo="Artigo" data-ano="2025">
+                    <div class="case-meta">Artigo · 2025 · o conceito de ícone</div>
+                    <h3>SANTAELLA, Lucia. Ícone e cognição: o ícone puro, os ícones perceptivos e os hipoícones. <em>Estudos Semióticos</em>, São Paulo, v. 21, n. 3, dez. 2025. DOI 10.11606/issn.1980-4016.esse.2025.238723.</h3>
+                    <p>A autora da bibliografia básica volta ao conceito de ícone para mostrar que ele não se reduz a &ldquo;signo por semelhança&rdquo; e distingue o ícone puro, os ícones perceptivos e os hipoícones (imagem, diagrama, metáfora). Leitura de aprofundamento para quem já passou pela introdução.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.11606/issn.1980-4016.esse.2025.238723">Artigo (Estudos Semióticos, USP)</a></p>
+                </article>
+                <article class="caso" id="ref-soares-blowup" data-tipo="Artigo" data-ano="2024">
+                    <div class="case-meta">Artigo · 2024 · cinema</div>
+                    <h3>SOARES, Marcos César de Paula; ZANIOLO, Bruno Gavranic; MOURA, João Humberto de. Londres, Nepal, Marrocos: imagens do espólio colonial em <em>Blow-Up: Depois daquele beijo</em> (1966). <em>PHILIA</em>: Filosofia, Literatura &amp; Arte, Porto Alegre, v. 6, n. 1, p. 146-164, 2024.</h3>
+                    <p>Lê o filme de Antonioni pelas referências às ex-colônias europeias e liga a contracultura dos anos 1960 ao declínio do Império Britânico. Contraponto à leitura do filme como reflexão sobre a fotografia, feita na resenha do arquivo de casos.</p>
+                    <p class="case-sources">Onde ver: <a target="_blank" rel="noopener noreferrer" href="https://seer.ufrgs.br/index.php/philia/article/download/141546/95091/652325">Artigo (PHILIA, UFRGS)</a></p>
+                </article>
+            </section>
+
+            <aside class="leia-tambem" aria-label="Leia também">
+                <div class="rotulo">Leia também</div>
+                <h3>Os conceitos em uso</h3>
+                <p>Ícone, índice, símbolo, denotação e conotação aplicados a logotipos, fotografia documental, comunicação política e cinema.</p>
+                <p><a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/guia-fontes-digitais/casos-imagens-mensagens.html">Ver os casos comentados</a></p>
+            </aside>
+
+            <section class="autor" id="sobre-o-autor">
+                <div class="rotulo">Sobre o autor</div>
+                <h2>Artur Araújo</h2>
+                <p>Jornalista desde 1986 e professor de Jornalismo na PUC-Campinas desde 2004. Mestre em Ciências da Comunicação pela USP, formado em Comunicação Social pela PUC-Rio. Estas páginas apoiam as aulas de análise de imagem nos cursos de Relações Públicas e de Jornalismo e partem de uma pergunta simples: o que a imagem diz, e como ela diz, antes de qualquer legenda.</p>
+                <p><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Conversar no LinkedIn</a></p>
+            </section>
+
+            <p class="fecho">A lista cresce à medida que novas obras são conferidas. Sugestões, sempre com dados da edição, são bem-vindas.</p>
+        </main>
+
+        <footer>
+            <p>Referências de semiótica da imagem · par dos <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/guia-fontes-digitais/casos-imagens-mensagens.html">casos comentados</a> · Artur Araújo</p>
+            <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">↑</button>
+        </footer>
+    </div>
+
+    <script>
+        const items = Array.from(document.querySelectorAll('.caso'));
+        document.getElementById('stat-refs').textContent = items.length;
+        document.getElementById('stat-livros').textContent = items.filter(c => c.dataset.tipo === 'Livro').length;
+        document.getElementById('stat-recentes').textContent = items.filter(c => Number(c.dataset.ano) >= 2024).length;
+        const normaliza = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        items.forEach(c => { c.dataset.texto = normaliza(c.textContent); });
+        const busca = document.getElementById('search-input');
+        const vazio = document.getElementById('no-results');
+        let tipoAtivo = 'Todos';
+        function filtrar() {
+            const q = normaliza(busca.value.trim());
+            let visiveis = 0;
+            items.forEach(c => {
+                const passa = (tipoAtivo === 'Todos' || c.dataset.tipo === tipoAtivo) && (!q || c.dataset.texto.includes(q));
+                c.classList.toggle('hidden', !passa);
+                if (passa) visiveis++;
+            });
+            document.querySelectorAll('.grupo').forEach(g => {
+                g.classList.toggle('hidden', !g.querySelector('.caso:not(.hidden)'));
+            });
+            vazio.classList.toggle('hidden', visiveis > 0);
+        }
+        const chips = document.getElementById('chips');
+        ['Todos', ...new Set(items.map(c => c.dataset.tipo))].forEach(tipo => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip';
+            b.textContent = tipo;
+            b.setAttribute('aria-pressed', tipo === 'Todos' ? 'true' : 'false');
+            b.addEventListener('click', () => {
+                tipoAtivo = tipo;
+                chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+                filtrar();
+            });
+            chips.appendChild(b);
+        });
+        busca.addEventListener('input', filtrar);
+        const topo = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => { topo.classList.toggle('show', window.pageYOffset > 300); });
+        topo.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
+</body>
+</html>
