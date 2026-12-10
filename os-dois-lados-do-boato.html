@@ -350,6 +350,49 @@ textarea.resposta { width: 100%; min-height: 5.5rem; font: inherit; font-size: .
 .lousa .codigo { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; margin: .2rem 0 .3rem; }
 .entrega .btn.ghost { margin-top: .5rem; }
 
+/* Edição ampliada: configuração, plantões, fonte real e maquetes novas */
+.config fieldset.cfg { border: 0; padding: 0; margin: 0 0 .6rem; }
+.config legend { font-weight: 700; margin-bottom: .3rem; font-family: var(--sans); }
+.config .cfg-t { margin: .35rem 0 0; }
+.plantao { margin: .4rem 0 .8rem; padding: .7rem .85rem; border-radius: 12px; background: #FFF4D6; color: #3B2A00; border-left: 4px solid #D98E04; font-size: .93rem; }
+.plantao .rot { display: block; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
+.plantao .efeito { font-weight: 700; white-space: nowrap; }
+.plantao .lado { display: block; margin-top: .35rem; font-style: italic; color: #5A4300; }
+.plantao.novo { animation: abre .45s ease-out; }
+.fonte-real { margin-top: .6rem; padding: .6rem .75rem; border-radius: 10px; background: var(--soft); font-size: .9rem; }
+.m-chamada { background: #1F2A30; color: #fff; padding: .7rem .8rem 1rem; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.m-chamada.corp { background: #20263F; }
+.m-chamada .quem { font-weight: 700; padding-right: 7rem; }
+.m-chamada .quem small { display: block; font-weight: 400; opacity: .75; font-size: .74rem; }
+.m-chamada .tela { position: relative; margin: .6rem auto; width: 9rem; height: 9rem; border-radius: 12px; overflow: hidden; background: #3A474F; }
+.m-chamada .tela svg { width: 100%; height: 100%; display: block; filter: blur(.6px) saturate(.8); }
+.m-chamada .ruido { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 5px); }
+.m-chamada .legenda { font-size: .9rem; background: rgba(255,255,255,.08); border-radius: 10px; padding: .5rem .6rem; margin: 0 0 .6rem; }
+.m-chamada .botoes { display: flex; justify-content: center; gap: 1rem; font-size: 1.1rem; }
+.m-chamada .botoes span { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.15); }
+.m-chamada .botoes .desl { background: #D93025; }
+.m-rede { background: #fff; color: #0F1419; padding: .8rem .9rem .9rem; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.m-rede .cab-r { display: flex; gap: .55rem; align-items: center; padding-right: 7rem; }
+.m-rede .cab-r .av { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: linear-gradient(135deg, #9db6cc, #2F3C7E); flex: 0 0 auto; }
+.m-rede .cab-r small { display: block; color: #536471; font-size: .78rem; }
+.m-rede .ver { color: #1D9BF0; }
+.m-rede p { font-size: .96rem; margin: .55rem 0; }
+.m-rede .video { position: relative; height: 8.5rem; border-radius: 12px; overflow: hidden; background: #DCD8D2; display: flex; align-items: center; justify-content: center; }
+.m-rede .video svg { height: 100%; width: auto; }
+.m-rede .video .play { position: absolute; font-size: 1.6rem; color: #fff; background: rgba(0,0,0,.45); width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.m-rede .video .dur { position: absolute; right: .4rem; bottom: .4rem; font-size: .7rem; color: #fff; background: rgba(0,0,0,.6); padding: .05rem .3rem; border-radius: 4px; }
+.m-rede .met { font-size: .78rem; color: #536471; margin-top: .5rem; }
+.m-player { background: #181818; color: #fff; padding: .8rem .9rem 1rem; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.m-player .capa-p { display: flex; gap: .7rem; align-items: center; padding-right: 7rem; }
+.m-player .disco { width: 3.6rem; height: 3.6rem; border-radius: 8px; background: #B8860B; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+.m-player .capa-p strong { display: block; font-size: 1.1rem; }
+.m-player .capa-p small { color: #B3B3B3; font-size: .8rem; }
+.m-player .bio { font-size: .88rem; color: #DDD; margin: .6rem 0; }
+.m-player ol { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.m-player li { display: flex; gap: .6rem; font-size: .9rem; padding: .3rem 0; border-bottom: 1px solid #2A2A2A; }
+.m-player li span { color: #B3B3B3; width: 1rem; }
+.m-player .msg-amigo { font-size: .86rem; background: #2A2A2A; border-radius: 10px; padding: .5rem .6rem; }
+
 </style>
 </head>
 <body>
@@ -894,10 +937,469 @@ const CASO_AUDIO = {
   passoDecisivo: 4
 };
 
+
+/* ---------- Edição ampliada (janeiro de 2027): técnicas extras, plantões e casos novos ---------- */
+
+/* Técnicas extras do Ato 1, jogadas no modo Maratona, depois das seis clássicas. */
+const CAPITULOS_EXTRAS = [
+  {
+    id: "sintetica", nome: "Fabricação sintética", icone: "🤖",
+    definicao: "Criar com inteligência artificial a prova que não existe: foto, vídeo, voz, uma testemunha e até uma banda inteira.",
+    passos: [
+      {
+        fala: "O engenheiro Paulo Siqueira voltou às redes. Hora de colocar palavras na boca dele.",
+        opcoes: [
+          { t: "Gerar com IA um vídeo dele “admitindo” que as antenas fazem mal", seg: 2600, cred: 5,
+            resp: "Rosto e voz conhecidos, boca sincronizada. Quem viu uma vez não esquece, e o desmentido nunca alcança o vídeo." },
+          { t: "Fazer o mesmo vídeo com a tarja “Conteúdo gerado por IA. Sátira.”", seg: 400, cred: 5,
+            resp: "Com a tarja, vira sátira, e sátira rotulada não engana ninguém. Da próxima vez, alguém corta a tarja no meio do caminho e o trabalho está feito." },
+          { t: "Desistir: ele já desmentiu tudo", seg: -200, cred: 0,
+            resp: "Desmentido é só mais um vídeo no feed. O nosso pode ser mais forte." }
+        ]
+      },
+      {
+        fala: "Agora uma testemunha que não existe.",
+        opcoes: [
+          { t: "Criar a “Dra. Helena Prado, médica”: foto gerada por IA, currículo e trinta posts antigos", seg: 1800, cred: 15,
+            resp: "Ninguém procura o registro dela no conselho de medicina. Um jaleco gerado por IA vale mais que um laudo." },
+          { t: "Citar um médico de verdade, com nome e registro", seg: 50, cred: 5,
+            resp: "Médico de verdade atende telefone e desmente. Escolham sempre quem não pode ser encontrado." }
+        ]
+      },
+      {
+        fala: "Falta trilha sonora para os vídeos. Que tal um hino contra as antenas?",
+        opcoes: [
+          { t: "Gerar com IA a banda Sinal Fraco: fotos, biografia, entrevistas e o hino", seg: 1500, cred: 5,
+            resp: "A máquina compõe em dois minutos e a banda nunca cancela show, porque nunca fez nenhum. Ninguém precisa saber que ela não existe." },
+          { t: "Chamar músicos de Vila Aurora para gravar", seg: 200, cred: 5,
+            resp: "Músico cobra, atrasa e pode desistir. E ainda pode contar para alguém." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "fazenda", nome: "Fazenda de cliques", icone: "💸",
+    definicao: "Produzir indignação em escala para lucrar com cada visualização, muitas vezes de outro país e com texto escrito por chatbot.",
+    passos: [
+      {
+        fala: "A Fábrica tem contas para pagar, e a plataforma paga alguns centavos por visualização. Como multiplicar os posts?",
+        opcoes: [
+          { t: "Alugar uma fazenda de contas em outro continente; um chatbot escreve como se fosse morador de Vila Aurora", seg: 2400, cred: 5,
+            resp: "Ninguém ali fala a nossa língua, mas o chatbot fala por eles. Dezenas de posts por dia, cada um com cara de vizinho." },
+          { t: "Escrever nós mesmos, um post por dia", seg: 200, cred: 5,
+            resp: "Artesanato não paga a conta. Escala paga." }
+        ]
+      },
+      {
+        fala: "Que assunto rende mais visualização por centavo?",
+        opcoes: [
+          { t: "Um estrangeiro que teria se recusado a pagar o táxi em Vila Aurora; ninguém precisa saber se aconteceu", seg: 2200, cred: 5,
+            resp: "Indignação contra “os de fora” é das que mais circulam. Não precisa ter acontecido; precisa irritar." },
+          { t: "Os horários novos do ônibus", seg: 100, cred: 5,
+            resp: "Útil, verdadeiro e sem um único comentário raivoso. Zero centavos." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "golpe", nome: "Golpe", icone: "🪤",
+    definicao: "Juntar confiança emprestada, pressa e um pedido de dinheiro. É quando a desinformação vira caixa.",
+    passos: [
+      {
+        fala: "Vila Aurora está com medo. Hora de transformar medo em dinheiro.",
+        opcoes: [
+          { t: "Vender o “Escudo 5G”, um adesivo para o celular, por R$ 97, “só até meia-noite”", seg: 1500, cred: -5,
+            resp: "Prazo curto desliga a desconfiança. Ninguém pesquisa com o relógio correndo." },
+          { t: "Abrir uma “vaquinha” por Pix para as “vítimas das antenas”, com foto de criança gerada por IA", seg: 2000, cred: 5,
+            resp: "Solidariedade é a isca mais eficiente. E o Pix cai na hora." },
+          { t: "Não pedir dinheiro a ninguém", seg: 0, cred: 0,
+            resp: "E a Fábrica paga as contas como?" }
+        ]
+      },
+      {
+        fala: "Último golpe: clonem a voz de alguém em quem a vítima confia e peçam um Pix.",
+        opcoes: [
+          { t: "A voz do advogado: “saiu a indenização do seu processo; pague as custas hoje para liberar”", seg: 1800, cred: 10,
+            resp: "O processo é real, o número confere e a voz é idêntica. Só o pedido é falso, e é o pedido que importa." },
+          { t: "A voz do filho, numa videochamada curta: “mãe, troquei de número, preciso de um Pix agora”", seg: 1800, cred: 10,
+            resp: "O rosto vem dos vídeos que ele mesmo posta. Pressa, número novo e “não conta para o pai”: está pronto." }
+        ]
+      }
+    ]
+  }
+];
+
+const ESTRAGO_EXTRA = [
+  "A “Dra. Helena Prado” foi citada numa sessão da Câmara de Vila Aurora. Ela nunca existiu.",
+  "O vídeo falso do engenheiro continua circulando, semanas depois do desmentido.",
+  "Três famílias pagaram “custas” a um advogado que nunca ligou para elas."
+];
+
+/* Plantão da Fábrica: um acontecimento sorteado ao fim de cada técnica do Ato 1.
+   O lado de lá mostra o que funciona contra a Fábrica, ou o que a ajuda. */
+const PLANTOES = [
+  { t: "Um influenciador de Vila Aurora repostou vocês sem ler até o fim.", seg: 1500, cred: 5,
+    lado: "Do outro lado: quem compartilha sem ler empresta a própria credibilidade ao boato." },
+  { t: "A Fato Limpo publicou um aviso antes do boato chegar a muita gente, explicando a técnica que vocês usaram.", seg: -700, cred: -10,
+    lado: "Do outro lado: explicar a técnica antes (o pré-desmentido) protege mais do que desmentir depois." },
+  { t: "A plataforma marcou um post de vocês como “contexto adicionado”.", seg: -500, cred: -5,
+    lado: "Do outro lado: rótulos e notas de contexto reduzem o compartilhamento, embora não o zerem." },
+  { t: "A plataforma derrubou dez perfis falsos de vocês por comportamento inautêntico.", seg: -900, cred: 0,
+    lado: "Do outro lado: muitos perfis agindo em sincronia deixam rastro, e rastro pode ser denunciado." },
+  { t: "A Gazeta da Aurora, a verdadeira, avisou os leitores sobre o perfil com o zero no lugar do O.", seg: -600, cred: -10,
+    lado: "Do outro lado: quando a marca imitada avisa o próprio público, a personificação perde força." },
+  { t: "A final do campeonato estadual tomou conta das redes.", seg: -300, cred: 0,
+    lado: "Do outro lado: a atenção é limitada. Às vezes o boato morre porque o assunto do dia mudou." },
+  { t: "Um parente repassou no grupo da família com “não sei se é verdade, mas…”.", seg: 900, cred: 5,
+    lado: "Do outro lado: a ressalva não segura o estrago. Quem repassa com dúvida também espalha." },
+  { t: "Tia Célia encaminhou para catorze grupos.", seg: 1200, cred: 0,
+    lado: "Do outro lado: o “encaminhada com frequência” é um aviso. Vale parar antes de repassar." },
+  { t: "Uma repórter da Gazeta começou a investigar quem está por trás dos perfis.", seg: -700, cred: -15,
+    lado: "Do outro lado: a reportagem que mostra quem fabrica derruba a credibilidade de tudo o que vem depois." },
+  { t: "O algoritmo empurrou o post para quem já tinha comentado com raiva.", seg: 1300, cred: 0,
+    lado: "Do outro lado: a raiva é o combustível que o algoritmo mais premia. Comentar com raiva também é espalhar." },
+  { t: "Um professor da escola estadual usou o post de vocês como exemplo de desinformação em sala.", seg: -400, cred: -10,
+    lado: "Do outro lado: quem aprendeu a técnica uma vez tende a reconhecê-la da próxima." },
+  { t: "Um político local compartilhou o post e pediu “investigação já”.", seg: 1800, cred: 10,
+    lado: "Do outro lado: quando uma autoridade compartilha, o boato ganha aparência de fato oficial." }
+];
+
+/* Temas, para o sorteio por foco. */
+const TEMAS = [
+  { id: "tudo", nome: "Tudo misturado" },
+  { id: "ia", nome: "Inteligência artificial e golpes" },
+  { id: "cidade", nome: "Cidade, ciência e notícia" }
+];
+
+const CASO_ADVOGADO = {
+  id: "advogado", titulo: "A indenização que chegou por áudio", mock: "zapgen", temas: ["ia"],
+  mockData: { grupo: "Dr. Renato Lima, advogado", sub: "online", privado: true, bolhas: [
+    { autor: "Dr. Renato Lima", audio: "0:31", hora: "10:02" },
+    { autor: "Dr. Renato Lima", texto: "Processo 1002345-67.2025.8.26.0114. Saiu a indenização. Para liberar, recolha hoje as custas de R$ 4.870 por Pix. Se não pagar até as 17h, o valor volta para o juiz.", hora: "10:03" }
+  ] },
+  situacao: "Uma conversa nova no seu WhatsApp, com a foto do seu advogado. Primeiro um áudio, depois esta mensagem:",
+  aba: "WhatsApp", endereco: null, orcamento: 4,
+  movimentos: [
+    { id: "ouvir", t: "Ouvir o áudio de novo", tipo: "V",
+      carta: "É a voz do seu advogado, sem tirar nem pôr. Ele chama você pelo nome e cita a outra parte do processo." },
+    { id: "numero", t: "Reparar no número que mandou", tipo: "V",
+      carta: "O número tem a foto dele, mas é novo e de outro estado. A primeira mensagem diz que ele “trocou de celular”." },
+    { id: "pressa", t: "Reler o que a mensagem pede", tipo: "V",
+      carta: "Pix ainda hoje, prazo até as 17h e um aviso: “por enquanto não comente com ninguém”." },
+    { id: "tribunal", t: "Consultar o número do processo no site do tribunal", tipo: "L", passo: 4, aba: "consulta processual",
+      carta: "O processo existe e está em andamento. Mas não há sentença, acordo nem valor liberado.",
+      decisiva: true },
+    { id: "ligar", t: "Ligar para o telefone do escritório que você já tinha", tipo: "L", passo: 2, aba: "telefone do escritório",
+      carta: "A secretária atende: o doutor está em audiência e não mandou áudio nenhum. Custas não se pagam por Pix a terceiros, e não com prazo de horas.",
+      decisiva: true },
+    { id: "ordem", t: "Usar o serviço da Ordem dos Advogados que confirma quem fez o contato", tipo: "L", passo: 2, aba: "confirmação de advogado",
+      carta: "O sistema manda um aviso ao advogado verdadeiro. Em minutos, a resposta: ele não fez contato nenhum.",
+      decisiva: true },
+    { id: "chave", t: "Ver em nome de quem está a chave Pix", tipo: "L", passo: 2, aba: "dados da chave Pix",
+      carta: "A chave está em nome de “R. L. Serviços Digitais Ltda.”, e não do escritório." }
+  ],
+  aceitos: ["falso"],
+  notaEpistemica: null,
+  porVeredicto: {
+    "verdadeiro": "Não. O processo é real; o pedido, não. O escritório e o próprio advogado desmentem.",
+    "verdadeiro-mas": "A parte verdadeira, o processo, é só a isca. O que importa, dinheiro liberado mediante custas por Pix, é falso.",
+    "fora-de-contexto": "Não é conteúdo verdadeiro fora do lugar: a voz e o pedido foram fabricados.",
+    "falso": "Golpe com voz clonada, montado sobre um processo verdadeiro.",
+    "insustentavel": "Dava para verificar em minutos: o telefone que você já tinha, o serviço da Ordem e o site do tribunal."
+  },
+  revelacao: "O processo verdadeiro é o que dá credibilidade ao golpe: dados de tribunal são públicos, e poucos segundos de áudio bastam para clonar uma voz. O antídoto é sair da conversa e voltar por um canal que você já tinha.",
+  tecnica: "Personificação com voz clonada, somada a golpe (pressa e pedido de dinheiro).",
+  passoDecisivo: 2,
+  fonte: "Inspirado em reportagem do Jornal Nacional (TV Globo) de 29/11/2026: golpistas clonaram com IA a voz de advogados, e uma empresária perdeu R$ 200 mil. O serviço da OAB que confirma a identidade do advogado teve mais de 37 mil consultas; em mais de 11 mil, a identidade não se confirmou."
+};
+
+const CASO_FILHO = {
+  id: "filho", titulo: "A videochamada do filho", mock: "chamada", temas: ["ia"],
+  mockData: { nome: "Lucas 💙", info: "Chamada de vídeo · número novo · 0:18",
+    legenda: "Mãe, troquei de número, o celular caiu na água. Tô no caixa do mercado, preciso de R$ 1.800 no Pix agora. Te devolvo segunda, tá? Não fala pro pai, pra ele não ficar preocupado." },
+  situacao: "Sábado, nove da manhã. Toca uma videochamada de um número que você não tem salvo. É o seu filho, ou parece ser.",
+  aba: "Chamada de vídeo", endereco: null, orcamento: 4,
+  movimentos: [
+    { id: "rosto", t: "Prestar atenção no rosto e na voz", tipo: "V",
+      carta: "É o rosto dele, a voz dele, o jeito de falar dele. A imagem trava de vez em quando: “é o sinal do mercado”." },
+    { id: "mao", t: "Pedir para ele passar a mão na frente do rosto", tipo: "V",
+      carta: "Ele diz que não dá, está segurando as compras. A chamada cai e volta só em áudio." },
+    { id: "pergunta", t: "Fazer uma pergunta que só ele saberia responder", tipo: "V",
+      carta: "Você pergunta o nome do primeiro cachorro da família. Ele ri, diz “mãe, para, é urgente” e não responde." },
+    { id: "retornar", t: "Desligar e ligar para o número antigo, o que está salvo", tipo: "L", passo: 2, aba: "Lucas (contato salvo)",
+      carta: "O Lucas atende do número de sempre, com voz de sono: “Que chamada? Meu celular está aqui do lado.”",
+      decisiva: true },
+    { id: "chave", t: "Ver em nome de quem está a chave Pix", tipo: "L", passo: 2, aba: "dados da chave Pix",
+      carta: "A chave está em nome de uma pessoa que você nunca ouviu falar.",
+      decisiva: true },
+    { id: "familia", t: "Perguntar no grupo da família", tipo: "L", passo: 3, aba: "grupo da família",
+      carta: "A irmã responde: falou com ele ontem à noite, e o celular estava normal." },
+    { id: "pedido", t: "Reparar no que ele pede", tipo: "V",
+      carta: "Pressa, valor redondo, número novo, promessa de devolver depois e um pedido de segredo." }
+  ],
+  aceitos: ["falso"],
+  notaEpistemica: null,
+  porVeredicto: {
+    "verdadeiro": "Não. O Lucas verdadeiro estava dormindo, com o celular de sempre ao lado.",
+    "verdadeiro-mas": "Não há parte verdadeira: nem o número novo, nem o celular na água, nem a compra.",
+    "fora-de-contexto": "Não é um vídeo verdadeiro fora do lugar: rosto e voz foram fabricados para esta chamada.",
+    "falso": "Deepfake caseiro com pedido de Pix.",
+    "insustentavel": "Dava para verificar: bastava desligar e ligar para o número salvo."
+  },
+  revelacao: "É o deepfake caseiro: um vídeo curto, com rosto e voz de alguém da família, montado com os vídeos que a própria pessoa posta. O teste que resolve não está na imagem, que melhora a cada mês; está fora da chamada, no número que você já tinha.",
+  tecnica: "Fabricação sintética (rosto e voz), somada a golpe.",
+  passoDecisivo: 2,
+  fonte: "Inspirado em reportagem de Bruno Romani em O Globo (26/8/2026): fraudes com deepfake caseiro, voltadas a parentes, cresceram 400% no primeiro semestre, segundo a Unico. Pesquisa da Veriff citada na reportagem: 80% dos brasileiros já viram deepfakes, mas só 29% conseguem identificar um falso."
+};
+
+const CASO_CANDIDATO = {
+  id: "candidato", titulo: "O candidato perfeito", mock: "chamada", temas: ["ia"],
+  mockData: { nome: "Rafael Monteiro · candidato", info: "Entrevista: vaga de repórter de dados · 24:10", corporativo: true,
+    legenda: "Cobri orçamento público por três anos no Diário do Planalto. Posso começar amanhã, de casa. Só peço que o notebook seja enviado para o endereço de um parente." },
+  situacao: "Você ajuda a Gazeta da Aurora a contratar um repórter de dados. A entrevista é por vídeo, e o terceiro candidato do dia é bom demais.",
+  aba: "Entrevista por vídeo", endereco: null, orcamento: 4,
+  movimentos: [
+    { id: "curriculo", t: "Ler o currículo enviado", tipo: "V",
+      carta: "Impecável: três empregos, um prêmio, portfólio com links. O texto tem o mesmo tom de todas as respostas da entrevista." },
+    { id: "mao", t: "Pedir para ele passar a mão na frente do rosto", tipo: "V",
+      carta: "O rosto se deforma por um instante e volta ao normal. Ele diz que é a câmera." },
+    { id: "referencia", t: "Ligar para o Diário do Planalto pelo telefone do site oficial, não o do currículo", tipo: "L", passo: 2, aba: "Diário do Planalto: redação",
+      carta: "A redação não tem registro de nenhum Rafael Monteiro. O telefone do currículo leva a um celular que ninguém atende.",
+      decisiva: true },
+    { id: "portfolio", t: "Abrir as matérias do portfólio no site do jornal", tipo: "L", passo: 4, aba: "diariodoplanalto.com.br",
+      carta: "As matérias existem, mas assinadas por outra repórter. O portfólio copiou textos verdadeiros e trocou o nome.",
+      decisiva: true },
+    { id: "foto", t: "Fazer busca reversa da foto do perfil", tipo: "L", passo: 4, aba: "busca reversa de imagem",
+      carta: "A mesma foto aparece em três perfis profissionais, com três nomes diferentes." },
+    { id: "pagamento", t: "Reparar no que ele pede", tipo: "V",
+      carta: "Salário numa conta digital em nome de terceiro e equipamento enviado a outro endereço." },
+    { id: "presencial", t: "Propor uma etapa presencial na redação", tipo: "L", passo: 2, aba: "e-mail ao candidato",
+      carta: "Ele responde que mora longe e só pode por vídeo. Depois, para de responder." }
+  ],
+  aceitos: ["falso"],
+  notaEpistemica: null,
+  porVeredicto: {
+    "verdadeiro": "Não: o jornal não o conhece e o portfólio é de outra pessoa.",
+    "verdadeiro-mas": "As matérias existem, mas não são dele. Isso não é um “mas”; é a fraude.",
+    "fora-de-contexto": "As matérias foram usadas fora do lugar, sim, mas o candidato inteiro é fabricado.",
+    "falso": "Candidato fabricado, com rosto sintético e histórico copiado.",
+    "insustentavel": "Dava para verificar: a redação atende telefone e o portfólio está no site do jornal."
+  },
+  revelacao: "Candidatos fabricados usam rosto sintético e histórico copiado para conseguir a vaga, o salário e, às vezes, acesso aos sistemas da empresa. A checagem é a de sempre, aplicada ao RH: confirmar a referência por um canal que você mesmo achou, e não pelo que o candidato forneceu.",
+  tecnica: "Personificação com rosto sintético.",
+  passoDecisivo: 2,
+  fonte: "Inspirado em reportagem da revista Você RH (nº 106, out./nov. 2026) sobre candidatos com deepfake: levantamentos citados indicam que 17% a 18% dos gestores já depararam com candidato falso, e a Gartner projeta um em cada quatro candidatos falsos até 2028. Entre as orientações do FBI citadas estão pedir que a pessoa passe a mão na frente do rosto, conferir referências por números oficiais e fazer uma etapa presencial."
+};
+
+const CASO_BANDA = {
+  id: "banda", titulo: "A banda que ninguém viu tocar", mock: "player", verdadeiro: true, temas: ["ia"],
+  mockData: { artista: "Os Girassóis de Julho", ouvintes: "1.130.000 ouvintes mensais",
+    bio: "Quarteto de rock psicodélico. Estrada, poeira e muito amor.",
+    faixas: ["Poeira de setembro", "Rádio do deserto", "Girassol elétrico"],
+    msg: "“Descobriram que os Girassóis de Julho são feitos por IA. Mentira, né? Eu adoro essa banda.”" },
+  situacao: "Um amigo manda a página da banda que vocês dois ouvem e a afirmação que está circulando. A pergunta a checar: a banda é feita por inteligência artificial?",
+  aba: "Música | Os Girassóis de Julho", endereco: "musica.app/artista/girassoisdejulho", orcamento: 4,
+  movimentos: [
+    { id: "ouvir", t: "Ouvir duas faixas", tipo: "V",
+      carta: "Bem produzidas, agradáveis e muito parecidas entre si. De ouvido, não dá para cravar nada." },
+    { id: "bio", t: "Ler a biografia da página", tipo: "V",
+      carta: "Fala de estrada e de shows, mas não cita cidade, data nem o nome de nenhum integrante." },
+    { id: "shows", t: "Procurar shows, entrevistas e integrantes", tipo: "L", passo: 2, aba: "girassóis de julho show",
+      carta: "Nenhum show registrado, nenhum ingresso vendido, nenhuma entrevista com voz ou rosto ao vivo. Nas fotos de divulgação, uma das mãos tem seis dedos.",
+      decisiva: true },
+    { id: "cobertura", t: "Procurar cobertura em veículos de música", tipo: "L", passo: 3, aba: "girassóis de julho IA reportagem",
+      carta: "Uma revista de música apurou, e o próprio perfil da banda acabou admitindo: músicas, fotos e biografia foram geradas por IA.",
+      decisiva: true },
+    { id: "rotulo", t: "Ver se a plataforma avisa que é IA", tipo: "L", passo: 2, aba: "regras da plataforma",
+      carta: "A plataforma não rotula. Em pesquisa citada pela imprensa, 80% dos ouvintes defendem que músicas feitas com IA sejam identificadas." },
+    { id: "comentarios", t: "Ler os comentários", tipo: "V",
+      carta: "Metade diz que “é óbvio que é IA”; a outra metade diz que “é inveja de quem não faz sucesso”." }
+  ],
+  aceitos: ["verdadeiro"],
+  notaEpistemica: null,
+  alertaDesconfianca: "Cuidado com o reflexo de chamar tudo de boato. A afirmação parecia teoria de fã desconfiado, e a apuração confirmou.",
+  porVeredicto: {
+    "verdadeiro": "Isso: a afirmação era verdadeira, e a própria banda admitiu.",
+    "verdadeiro-mas": "Não há ressalva a fazer: a banda inteira é gerada por IA.",
+    "fora-de-contexto": "Não há conteúdo deslocado: a afirmação é sobre a banda, e se confirma.",
+    "falso": "A afirmação era verdadeira. Recusar o que foi confirmado também desinforma.",
+    "insustentavel": "Dava para verificar: shows, integrantes e cobertura especializada resolviam."
+  },
+  revelacao: "Nem todo “boato” é falso. De ouvido ninguém crava; o que resolveu foi sair da página e procurar o que uma banda de verdade deixa no mundo: shows, pessoas, entrevistas.",
+  tecnica: "Fabricação sintética (banda, fotos e biografia), aqui confirmada pela apuração.",
+  passoDecisivo: 3,
+  fonte: "Inspirado no caso da banda The Velvet Sundown, gerada por IA, que passou de um milhão de ouvintes mensais antes de se saber que não existia, e em reportagem do Jornal da Band sobre IA na música (nov. 2026), que cita a pesquisa dos 80%."
+};
+
+const CASO_TAXI = {
+  id: "taxi", titulo: "O estrangeiro do táxi", mock: "rede", temas: ["cidade"],
+  mockData: { nome: "Aurora de Verdade", handle: "@VilaAuroraReal", selo: true,
+    texto: "Estrangeiro se recusou a pagar o táxi aqui no centro e ainda xingou o motorista. Até quando vamos aceitar isso na NOSSA cidade? 😡",
+    metricas: "1,9 mi visualizações · 48 mil compartilhamentos" },
+  situacao: "O post está em todo lugar desde ontem. Três amigos já compartilharam com comentários indignados.",
+  aba: "Rede social", endereco: "rede.social/VilaAuroraReal/status/1846", orcamento: 4,
+  movimentos: [
+    { id: "post", t: "Ler o post e as respostas", tipo: "V",
+      carta: "Milhares de respostas indignadas. Ninguém diz onde, quando nem qual motorista." },
+    { id: "detalhes", t: "Procurar nome, placa ou horário no post", tipo: "V",
+      carta: "O post não traz nome, placa, horário nem foto. O selo de verificação é pago." },
+    { id: "perfil", t: "Abrir o perfil e ver de onde a conta publica", tipo: "L", passo: 2, aba: "sobre esta conta",
+      carta: "A conta foi criada há dois meses e, segundo a própria plataforma, publica de outro continente. Dezenas de posts por dia, todos contra estrangeiros.",
+      decisiva: true },
+    { id: "historico", t: "Procurar a mesma história em outras contas", tipo: "L", passo: 4, aba: "estrangeiro táxi recusou pagar",
+      carta: "A mesma história, com as mesmas palavras, já apareceu com o nome de pelo menos cinco cidades diferentes.",
+      decisiva: true },
+    { id: "imprensa", t: "Procurar o caso na imprensa local e no sindicato dos taxistas", tipo: "L", passo: 3, aba: "Gazeta da Aurora: busca",
+      carta: "Nenhum registro. O sindicato diz que não recebeu queixa parecida.",
+      decisiva: true },
+    { id: "lucro", t: "Pesquisar como contas assim ganham dinheiro", tipo: "L", passo: 2, aba: "monetização por visualização",
+      carta: "Plataformas pagam por visualização a contas verificadas. Indignação contra estrangeiros é dos assuntos que mais rendem." }
+  ],
+  aceitos: ["insustentavel"],
+  notaEpistemica: "Não dá para provar que nenhum estrangeiro, em dia nenhum, deixou de pagar um táxi. Dá para dizer que nada sustenta este relato e que a fonte fabrica indignação em série. Por isso o veredicto honesto é insustentável, e não falso.",
+  porVeredicto: {
+    "verdadeiro": "Nada sustenta o relato: sem lugar, sem data, sem pessoa, e de uma conta que conta a mesma história em outras cidades.",
+    "verdadeiro-mas": "Não há parte verificada para sustentar um “mas”.",
+    "fora-de-contexto": "Não há um conteúdo original identificável que tenha sido deslocado.",
+    "falso": "Quase. Tudo indica fabricação, mas não dá para provar que o fato nunca aconteceu; o veredicto que se sustenta é insustentável.",
+    "insustentavel": "Isso: nada sustenta o relato, e a fonte é uma fazenda de indignação."
+  },
+  revelacao: "É a Fazenda de cliques do Ato 1: contas no exterior, texto de chatbot que soa local e um tema que irrita. O objetivo não é convencer ninguém; é render visualização.",
+  tecnica: "Fazenda de cliques, com polarização.",
+  passoDecisivo: 2,
+  fonte: "Inspirado em análise da NHK World (Japão, 2026): 13 contas sediadas na África publicaram mais de 10 mil posts contra estrangeiros no Japão; um deles, sobre um estrangeiro e um táxi, teve quase 2 milhões de visualizações. O objetivo, segundo a emissora, era lucrar com as visualizações."
+};
+
+const CASO_PIX = {
+  id: "pix", titulo: "A nova regra do Pix", mock: "zapgen", verdadeiro: true, temas: ["ia", "cidade"],
+  mockData: { grupo: "Família Unida 💛", sub: "14 participantes", bolhas: [
+    { autor: "Tia Célia", enc: true, texto: "BOA NOTÍCIA 🙌 A partir de segunda o banco DEVOLVE AUTOMATICAMENTE qualquer Pix feito errado ou de golpe!!! Saiu no telejornal. Agora pode fazer Pix sem medo. Repassem 🙏", hora: "07:51" }
+  ] },
+  situacao: "Domingo cedo, no grupo da família.",
+  aba: "WhatsApp", endereco: null, orcamento: 4,
+  movimentos: [
+    { id: "msg", t: "Reler a mensagem", tipo: "V",
+      carta: "Cita “o telejornal”, sem link, sem data e sem dizer qual banco." },
+    { id: "quem", t: "Perguntar quem mandou primeiro", tipo: "V",
+      carta: "A Tia Célia recebeu de outro grupo. Ninguém sabe quem escreveu." },
+    { id: "reportagem", t: "Procurar a reportagem citada", tipo: "L", passo: 3, aba: "pix devolução nova regra",
+      carta: "A reportagem existe. O Banco Central está desenvolvendo uma ferramenta para facilitar a devolução de Pix feito para a chave errada, com lançamento previsto para o ano que vem, e o mecanismo de contestação de fraude vai mudar.",
+      decisiva: true },
+    { id: "bc", t: "Procurar o anúncio no site do Banco Central", tipo: "L", passo: 4, aba: "Banco Central: notícias",
+      carta: "O anúncio fala de ferramenta em desenvolvimento e de uma nota de risco de fraude para cada transação. Nada começa segunda, e nada é automático: a devolução depende de análise e de prazo para contestar.",
+      decisiva: true },
+    { id: "checagem", t: "Procurar em agências de checagem", tipo: "L", passo: 3, aba: "checagem pix devolve automaticamente",
+      carta: "A Fato Limpo classificou: há base real, mas o prazo e o “automático” foram inventados." },
+    { id: "respostas", t: "Ler as respostas no grupo", tipo: "V",
+      carta: "“Graças a Deus!”, “agora posso fazer Pix sem medo”, “repassei para o grupo da igreja”." }
+  ],
+  aceitos: ["verdadeiro-mas"],
+  notaEpistemica: null,
+  alertaDesconfianca: "A mensagem exagera, mas parte de um fato verdadeiro. Chamar tudo de falso também desinforma: a novidade existe.",
+  porVeredicto: {
+    "verdadeiro": "Quase: a novidade existe, mas não começa segunda nem é automática. Quem acreditar pode baixar a guarda contra golpes.",
+    "verdadeiro-mas": "Isso: há base real, com prazo e alcance inventados.",
+    "fora-de-contexto": "Não é conteúdo antigo deslocado: a notícia é atual, e o que mudou foram os detalhes.",
+    "falso": "A mudança no Pix existe; só não é como a mensagem diz. Recusar tudo joga fora a parte verdadeira.",
+    "insustentavel": "Dava para verificar: a reportagem e o anúncio do Banco Central estavam a uma busca de distância."
+  },
+  revelacao: "A parte mais perigosa da mensagem é a promessa de proteção: quem acha que o banco devolve tudo sozinho fica mais exposto ao golpe. Exagero bem-intencionado também desinforma.",
+  tecnica: "Exagero sobre fato real, com emoção (alívio) no lugar do medo.",
+  passoDecisivo: 3,
+  fonte: "Inspirado em reportagem do Jornal Nacional (TV Globo) de 6/12/2026 sobre as novas ferramentas de segurança do Pix anunciadas pelo Banco Central: devolução facilitada de Pix para chave errada, mudanças na contestação de fraude e um indicador de probabilidade de fraude, previstos para 2027."
+};
+
+const CASO_PREFEITO = {
+  id: "prefeito", titulo: "O vídeo do prefeito", mock: "rede", temas: ["ia", "cidade"],
+  mockData: { nome: "Cidadão Aurora", handle: "@CidadaoAurora", video: "0:41",
+    texto: "Olha o prefeito ADMITINDO que vai dobrar a tarifa do ônibus 😡 “e quem reclamar que vá a pé”. Compartilhe antes que apaguem!",
+    metricas: "310 mil visualizações · 22 mil compartilhamentos" },
+  situacao: "O vídeo chega pelo feed, compartilhado por um vereador da oposição.",
+  aba: "Rede social", endereco: "rede.social/CidadaoAurora/status/2207", orcamento: 4,
+  movimentos: [
+    { id: "assistir", t: "Assistir ao vídeo", tipo: "V",
+      carta: "O prefeito, com rosto e voz convincentes, diz que vai dobrar a tarifa, “e quem reclamar que vá a pé”." },
+    { id: "bordas", t: "Reparar nas bordas do vídeo", tipo: "V",
+      carta: "O enquadramento é estranho: parece que cortaram uma faixa da parte de baixo." },
+    { id: "origem", t: "Buscar a origem do vídeo (busca reversa por um quadro)", tipo: "L", passo: 4, aba: "busca reversa de vídeo",
+      carta: "O original é de um perfil de humor político e traz, embaixo, a tarja “Conteúdo gerado por IA. Sátira.”",
+      decisiva: true },
+    { id: "humor", t: "Pesquisar o perfil de humor que publicou primeiro", tipo: "L", passo: 2, aba: "perfil de humor político",
+      carta: "O perfil publica sátiras rotuladas há anos e avisa na biografia que tudo é feito com IA. O vídeo saiu de lá há três dias.",
+      decisiva: true },
+    { id: "camara", t: "Procurar algum projeto de reajuste da tarifa", tipo: "L", passo: 3, aba: "Câmara de Vila Aurora: projetos",
+      carta: "Não há reajuste em discussão. O contrato prevê o próximo só para o fim do ano, pela inflação." },
+    { id: "regras", t: "Pesquisar as regras sobre IA em conteúdo político", tipo: "L", passo: 3, aba: "regras eleitorais conteúdo sintético",
+      carta: "A Justiça Eleitoral separa conteúdo sintético rotulado, permitido, do deepfake feito para passar por autêntico. Sem a tarja, o mesmo vídeo muda de categoria." }
+  ],
+  aceitos: ["fora-de-contexto", "falso"],
+  notaEpistemica: "O mais preciso aqui é fora de contexto: o vídeo existe e nasceu como sátira rotulada; quem recortou só tirou a tarja. Falso também se sustenta, porque o prefeito nunca disse aquilo.",
+  porVeredicto: {
+    "verdadeiro": "Não: o prefeito nunca disse isso. É uma sátira feita com IA que perdeu a tarja.",
+    "verdadeiro-mas": "Não há parte verdadeira na fala: ela foi gerada por IA.",
+    "fora-de-contexto": "Isso: uma sátira rotulada, recortada para parecer declaração verdadeira.",
+    "falso": "Se sustenta: o prefeito nunca disse aquilo. Só repare que o vídeo nasceu como sátira honesta; o que o tornou enganoso foi o recorte.",
+    "insustentavel": "Dava para verificar: a busca reversa achava o original com a tarja."
+  },
+  revelacao: "Sátira rotulada é expressão legítima; a mesma peça sem a tarja vira desinformação. Quem recortou não fabricou nada, só tirou o contexto.",
+  tecnica: "Fabricação sintética que nasceu rotulada, e descontextualização que tirou o rótulo.",
+  passoDecisivo: 4,
+  fonte: "Inspirado na discussão sobre deepfake nas eleições de 2026, relatada por O Globo (26/8/2026): o critério proposto no TSE olha para o realismo capaz de fazer o conteúdo passar por autêntico; conteúdo sintético rotulado é permitido, deepfake não."
+};
+
+const CASO_MICRO = {
+  id: "micro", titulo: "O especialista em mentiras", mock: "rede", temas: ["cidade"],
+  mockData: { nome: "Linguagem do Corpo", handle: "@LinguagemDoCorpoOficial", video: "2:14",
+    texto: "ANÁLISE 🔎 O secretário de Saúde MENTIU na entrevista sobre a dengue. Reparem: olhou para a esquerda e coçou o nariz 3 vezes. Microexpressões não mentem.",
+    metricas: "640 mil visualizações · 31 mil compartilhamentos" },
+  situacao: "Um vídeo de análise sobre a entrevista do secretário de Saúde de Vila Aurora viralizou. A afirmação a checar: o secretário mentiu.",
+  aba: "Rede social", endereco: "rede.social/LinguagemDoCorpoOficial/status/3318", orcamento: 4,
+  movimentos: [
+    { id: "video", t: "Assistir à análise", tipo: "V",
+      carta: "Setas vermelhas e câmera lenta: o secretário desvia o olhar e toca o nariz enquanto fala dos números da dengue." },
+    { id: "comentarios", t: "Ler os comentários", tipo: "V",
+      carta: "“Sempre soube”, “o corpo não mente”, “especialista top”." },
+    { id: "especialista", t: "Pesquisar quem é o especialista", tipo: "L", passo: 2, aba: "linguagem do corpo curso",
+      carta: "Vende curso de “detecção de mentiras” com certificado próprio. Não tem nenhuma publicação científica." },
+    { id: "ciencia", t: "Procurar o que a pesquisa diz sobre detectar mentira pelo corpo", tipo: "L", passo: 3, aba: "detecção de mentira meta-análise",
+      carta: "Revisões que reúnem centenas de estudos mostram que as pessoas acertam por volta de 54% das vezes ao tentar detectar mentira por sinais não verbais, pouco acima do acaso. Nem policiais e juízes treinados vão muito além.",
+      decisiva: true },
+    { id: "dados", t: "Conferir os números que o secretário citou", tipo: "L", passo: 4, aba: "boletim de dengue",
+      carta: "O boletim da semana ainda não saiu. Por ora, os números dele não podem ser conferidos nem para mais, nem para menos.",
+      decisiva: true },
+    { id: "governo", t: "Ver se algum governo já usou o método", tipo: "L", passo: 3, aba: "linguagem corporal aeroportos programa",
+      carta: "Os Estados Unidos gastaram cerca de US$ 900 milhões num programa para identificar suspeitos em aeroportos pela linguagem corporal, sem eficácia comprovada." }
+  ],
+  aceitos: ["insustentavel"],
+  notaEpistemica: "O secretário pode ter mentido ou não. O que não se sustenta é a prova: coçar o nariz não é evidência de nada, e os números ainda não podem ser conferidos.",
+  porVeredicto: {
+    "verdadeiro": "A “prova” não prova: detectar mentira pela linguagem corporal acerta pouco mais que o acaso.",
+    "verdadeiro-mas": "Não há parte verificada: os números dele ainda nem podem ser conferidos.",
+    "fora-de-contexto": "O vídeo da entrevista é real e inteiro; o problema é a interpretação, não o recorte.",
+    "falso": "Não dá para dizer que ele falou a verdade, porque os números ainda não podem ser conferidos. O que cai é o método do especialista, não a fala do secretário.",
+    "insustentavel": "Isso: o método não sustenta a conclusão, e os dados ainda não permitem checar."
+  },
+  revelacao: "Tem cara de ciência e jeito de prova, mas é palpite com seta vermelha. Desconfiar do método também é checagem, e saber dizer “ainda não dá para saber” é parte do ofício.",
+  tecnica: "Desacreditar (ataque ao entrevistado) com verniz de ciência.",
+  passoDecisivo: 3,
+  fonte: "Inspirado na reportagem de capa da Superinteressante nº 493 (nov. 2026) sobre linguagem corporal: a taxa de acerto humana ao detectar mentira por sinais não verbais fica por volta de 54%, e um programa dos EUA de cerca de US$ 900 milhões para identificar suspeitos em aeroportos não teve eficácia comprovada."
+};
+
+/* Temas dos casos que já existiam. */
+CASO_INSTITUTO.temas = ["cidade"];
+CASO_CENTRO.temas = ["cidade"];
+CASO_TREMOR.temas = ["cidade"];
+CASO_CORRENTE.temas = ["ia", "cidade"];
+CASO_TREZENTOS.temas = ["cidade"];
+CASO_ENCHENTE.temas = ["cidade"];
+CASO_GOLPE.temas = ["ia"];
+CASO_AUDIO.temas = ["ia"];
+
 /* Os dois primeiros casos são sempre estes, nesta ordem. */
 const CASOS_FIXOS = [CASO_INSTITUTO, CASO_CENTRO];
-/* Destes, cada dupla recebe um sorteio. Quatro verdadeiros e três fabricados. */
-const CASOS_SORTEIO = [CASO_TREMOR, CASO_CORRENTE, CASO_TREZENTOS, CASO_ENCHENTE, CASO_GOLPE, CASO_AUDIO];
+/* Destes, cada partida recebe um sorteio, filtrado pelo foco escolhido. */
+const CASOS_SORTEIO = [CASO_TREMOR, CASO_CORRENTE, CASO_TREZENTOS, CASO_ENCHENTE, CASO_GOLPE, CASO_AUDIO,
+  CASO_ADVOGADO, CASO_FILHO, CASO_CANDIDATO, CASO_BANDA, CASO_TAXI, CASO_PIX, CASO_PREFEITO, CASO_MICRO];
 const TODOS_CASOS = CASOS_FIXOS.concat(CASOS_SORTEIO);
 
 const PERFIS = {
@@ -918,6 +1420,7 @@ const PERFIS = {
 const REFERENCIAS = [
   "MODIRROUSTA-GALIAN, Ariana; HIGHAM, Philip A. Gamified inoculation interventions do not improve discrimination between true and fake news: reanalyzing existing research with receiver operating characteristic analysis. <em>Journal of Experimental Psychology: General</em>, v. 152, n. 9, p. 2411-2437, 2023.",
   "ROOZENBEEK, Jon; VAN DER LINDEN, Sander. Fake news game confers psychological resistance against online misinformation. <em>Palgrave Communications</em>, v. 5, art. 65, 2019.",
+  "SUPERINTERESSANTE. Linguagem corporal: o que ela realmente diz. São Paulo: Abril, n. 493, nov. 2026.",
   "WINEBURG, Sam; McGREW, Sarah. Lateral reading and the nature of expertise: reading less and learning more when evaluating digital information. <em>Teachers College Record</em>, v. 121, n. 11, 2019."
 ];
 
@@ -926,7 +1429,7 @@ const REFERENCIAS = [
 (function () {
   "use strict";
 
-  var KEY = "dois-lados-do-boato:v2";
+  var KEY = "dois-lados-do-boato:v3";
 
   /* Para onde vai o resultado da dupla. Deixe em branco para esconder o botão.
      Dá para trocar pela barra de endereço: ?zap=5519...&form=...&campo=entry.123&email=... */
@@ -943,22 +1446,56 @@ const REFERENCIAS = [
       if (v !== null) ENTREGA[k] = v;
     });
   } catch (e) {}
+  /* Desafio aberto (link público, ?desafio): jogo individual, sem envio ao professor. */
+  var DESAFIO = false;
+  try {
+    var qs2 = new URLSearchParams(location.search);
+    DESAFIO = qs2.get("desafio") !== null;
+    if (DESAFIO && qs2.get("zap") === null) ENTREGA.zap = "";
+    if (DESAFIO) KEY += ":desafio";
+  } catch (e) {}
+  var TODAS_CAPS = ATO1.capitulos.concat(CAPITULOS_EXTRAS);
+  var DURACOES = [
+    { id: "rapida", nome: "Rápida", t: "Só o Ato 2: quatro casos para checar" },
+    { id: "completa", nome: "Completa", t: "Os dois atos: seis técnicas e quatro casos" },
+    { id: "maratona", nome: "Maratona", t: "Os dois atos: nove técnicas e oito casos" }
+  ];
+  var DIFICULDADES = [
+    { id: "treino", nome: "Treino", t: "Uma bolinha a mais em cada caso e as abas sempre sinalizadas" },
+    { id: "padrao", nome: "Padrão", t: "O jogo como foi desenhado" },
+    { id: "plantao", nome: "Plantão", t: "Uma bolinha a menos, nenhuma sinalização, e confiança alta num erro custa dois pontos" }
+  ];
+  function extenso(n) {
+    return ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis"][n] || String(n);
+  }
+  function nomeDe(lista, id) {
+    for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i].nome;
+    return id;
+  }
   var app = document.getElementById("app");
   var rodape = document.getElementById("rodape");
   var semMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var PASSOS1 = [];
-  ATO1.capitulos.forEach(function (cap, ci) {
-    cap.passos.forEach(function (p, pi) {
-      PASSOS1.push({ ci: ci, pi: pi, cap: cap, p: p, ultimo: pi === cap.passos.length - 1 });
+  function capsAtivos() {
+    return (S.a1.caps || []).map(function (i) { return TODAS_CAPS[i]; });
+  }
+  function montaPassos() {
+    PASSOS1 = [];
+    (S.a1.caps || []).forEach(function (ci, pos) {
+      var cap = TODAS_CAPS[ci];
+      cap.passos.forEach(function (p, pi) {
+        PASSOS1.push({ ci: ci, pos: pos, pi: pi, cap: cap, p: p, ultimo: pi === cap.passos.length - 1 });
+      });
     });
-  });
+  }
 
   function novo() {
     return {
-      v: 2, tela: "capa", dupla: "",
-      a1: { i: 0, seg: 0, cred: 20, escolhas: [] },
-      a2: { ordem: [], extras: [], c: 0, fase: "explorar", movs: {}, veredictos: {} },
+      v: 3, tela: "capa", dupla: "",
+      cfg: { dur: DESAFIO ? "rapida" : "completa", dif: "padrao", tema: "tudo" },
+      a1: { i: 0, seg: 0, cred: 20, escolhas: [], caps: [], plant: {}, usados: [] },
+      a2: { ordem: [], extras: [], c: 0, fase: "explorar", movs: {}, veredictos: {}, movOrdem: {} },
       fund: null, fundPor: "", tecFeed: null, concluido: null
     };
   }
@@ -968,7 +1505,7 @@ const REFERENCIAS = [
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (!o || o.v !== 2 || !o.a1 || !o.a2) return null;
+      if (!o || o.v !== 3 || !o.a1 || !o.a2 || !o.cfg) return null;
       return o;
     } catch (e) { return null; }
   }
@@ -999,19 +1536,53 @@ const REFERENCIAS = [
     }
     return a;
   }
-  function sorteiaCasos() {
-    var verdadeiros = embaralha(CASOS_SORTEIO.filter(function (c) { return c.verdadeiro; }));
-    var fabricados = embaralha(CASOS_SORTEIO.filter(function (c) { return !c.verdadeiro; }));
-    var qv = Math.random() < 0.5 ? 1 : 2;
-    var sorteados = embaralha(verdadeiros.slice(0, qv).concat(fabricados.slice(0, 2 - qv)));
-    S.a2.ordem = CASOS_FIXOS.map(function (c) { return c.id; }).concat(sorteados.map(function (c) { return c.id; }));
-    S.a2.extras = embaralha(CASOS_SORTEIO.filter(function (c) { return S.a2.ordem.indexOf(c.id) < 0; })
-      .map(function (c) { return c.id; }));
+  function poolDoTema() {
+    var t = S.cfg.tema;
+    return CASOS_SORTEIO.filter(function (c) { return t === "tudo" || (c.temas || []).indexOf(t) >= 0; });
   }
+  function sorteiaCasos() {
+    var pool = poolDoTema();
+    var n = S.cfg.dur === "maratona" ? 6 : 2;
+    var verdadeiros = embaralha(pool.filter(function (c) { return c.verdadeiro; }));
+    var fabricados = embaralha(pool.filter(function (c) { return !c.verdadeiro; }));
+    n = Math.min(n, pool.length);
+    /* pelo menos um de cada tipo, quando houver; o resto em proporção sorteada */
+    var minV = verdadeiros.length ? 1 : 0, maxV = Math.min(verdadeiros.length, n - (fabricados.length ? 1 : 0));
+    var qv = minV + Math.floor(Math.random() * (Math.max(minV, maxV) - minV + 1));
+    var qf = Math.min(fabricados.length, n - qv);
+    if (qv + qf < n) qv = Math.min(verdadeiros.length, n - qf);
+    var sorteados = embaralha(verdadeiros.slice(0, qv).concat(fabricados.slice(0, qf)));
+    S.a2.ordem = CASOS_FIXOS.map(function (c) { return c.id; }).concat(sorteados.map(function (c) { return c.id; }));
+    S.a2.extras = embaralha(pool.filter(function (c) { return S.a2.ordem.indexOf(c.id) < 0; })
+      .map(function (c) { return c.id; }));
+    S.a2.movOrdem = {};
+    S.a2.ordem.forEach(embaralhaMovs);
+  }
+  function embaralhaMovs(id) {
+    var caso = casoPorId(id);
+    if (!caso || (S.a2.movOrdem && S.a2.movOrdem[id])) return;
+    if (!S.a2.movOrdem) S.a2.movOrdem = {};
+    S.a2.movOrdem[id] = embaralha(caso.movimentos.map(function (m) { return m.id; }));
+  }
+  function movsDoCaso(caso) {
+    var ord = S.a2.movOrdem && S.a2.movOrdem[caso.id];
+    if (!ord) return caso.movimentos;
+    return ord.map(function (id) { return movDe(caso, id); }).filter(Boolean);
+  }
+  function orcamento(caso) {
+    var d = S.cfg.dif === "treino" ? 1 : (S.cfg.dif === "plantao" ? -1 : 0);
+    return Math.max(2, caso.orcamento + d);
+  }
+  function mostraTagsDe(caso) {
+    if (S.cfg.dif === "treino") return true;
+    if (S.cfg.dif === "plantao") return false;
+    return !caso.virada;
+  }
+  function jogouAto1() { return S.cfg.dur !== "rapida" && S.a1.caps && S.a1.caps.length > 0; }
   function tecnicaCampea() {
-    var g = ganhosPorCapitulo(), m = 0;
-    for (var i = 1; i < g.length; i++) if (g[i] > g[m]) m = i;
-    return ATO1.capitulos[m];
+    var g = ganhosPorCapitulo(), m = -1;
+    (S.a1.caps || []).forEach(function (ci) { if (m < 0 || g[ci] > g[m]) m = ci; });
+    return m < 0 ? null : TODAS_CAPS[m];
   }
   function contas() {
     var c = { lat: 0, ver: 0, pontos: 0, jogados: 0, vRecebidos: 0, vRecusados: 0, fRecebidos: 0, fAceitos: 0 };
@@ -1049,23 +1620,42 @@ const REFERENCIAS = [
     var temSalvo = salvo && salvo.tela && salvo.tela !== "capa";
     var h = '<div class="wrap capa">';
     h += '<h1 tabindex="-1">Os dois lados do boato</h1>';
-    h += '<p class="lede">Um jogo em dois atos para a oficina de desinformação de Fundamentos de Jornalismo.</p>';
+    h += DESAFIO ? '<p class="lede">Um jogo em dois atos sobre desinformação: primeiro você fabrica boatos, depois troca de lado e checa o que chega ao celular. Os casos se inspiram em golpes e boatos reais de 2026.</p>'
+      : '<p class="lede">Um jogo em dois atos para a oficina de desinformação de Fundamentos de Jornalismo.</p>';
     h += '<div class="diptico">';
-    h += '<div class="lado1"><div class="ato">Ato 1<br><span>A fábrica</span></div><p>Vocês fabricam boatos e aprendem as seis técnicas por dentro.</p></div>';
+    h += '<div class="lado1"><div class="ato">Ato 1<br><span>A fábrica</span></div><p>Vocês fabricam boatos e aprendem as técnicas por dentro.</p></div>';
     h += '<div class="lado2"><div class="ato">Ato 2<br><span>Nova aba</span></div><p>Vocês trocam de lado e checam o que chega ao celular, com verdadeiro e falso misturados.</p></div>';
     h += "</div>";
     if (temSalvo) {
       h += '<button class="btn" data-acao="continuar">Continuar de onde paramos</button>';
       h += '<button class="btn ghost" data-acao="zerar">Começar do zero</button>';
     } else {
-      h += '<div class="campo"><label for="dupla">Quem está jogando</label>';
-      h += '<input id="dupla" type="text" autocomplete="off" placeholder="Ex.: Ana e João" value="' + esc(S.dupla) + '"></div>';
+      h += '<div class="campo"><label for="dupla">' + (DESAFIO ? "Seu nome ou apelido (opcional)" : "Quem está jogando") + '</label>';
+      h += '<input id="dupla" type="text" autocomplete="off" placeholder="' + (DESAFIO ? "Ex.: Ana" : "Ex.: Ana e João") + '" value="' + esc(S.dupla) + '"></div>';
       h += '<p class="falta" id="falta-dupla"></p>';
-      h += '<button class="btn cherry" data-acao="comecar">Começar pela fábrica</button>';
+      h += blocoConfig();
+      h += '<button class="btn cherry" data-acao="comecar">Começar</button>';
     }
-    h += '<p class="aviso-ficcao">Joguem em dupla, num celular só. Tudo aqui é ficção didática: cidades, empresas, sites, agências e pessoas foram inventados. As técnicas é que são reais.</p>';
+    h += '<p class="aviso-ficcao">' + (DESAFIO ? "" : "Joguem em dupla, num celular só. ") + 'Tudo aqui é ficção didática: cidades, empresas, sites, agências e pessoas foram inventados. As técnicas são reais, e vários casos se inspiram em reportagens de 2026, citadas no fim de cada um.</p>';
     h += "</div>";
     return h;
+  }
+  function grupoConfig(nome, legenda, lista, atual) {
+    var h = '<fieldset class="cfg"><legend>' + legenda + '</legend><div class="chips">';
+    lista.forEach(function (o) {
+      h += '<label class="chip"><input type="radio" name="' + nome + '" value="' + o.id + '"' + (atual === o.id ? " checked" : "") + "><span>" + o.nome + "</span></label>";
+    });
+    h += "</div>";
+    lista.forEach(function (o) { if (o.id === atual && o.t) h += '<p class="small muted cfg-t" id="t-' + nome + '">' + o.t + "</p>"; });
+    return h + "</fieldset>";
+  }
+  function blocoConfig() {
+    var h = '<div class="bloco config"><h3>Monte a partida</h3>';
+    h += grupoConfig("dur", "Duração", DURACOES, S.cfg.dur);
+    h += grupoConfig("dif", "Dificuldade", DIFICULDADES, S.cfg.dif);
+    h += grupoConfig("tema", "Foco do sorteio", TEMAS, S.cfg.tema);
+    h += '<p class="small muted">O sorteio dos casos, a ordem das pistas e os imprevistos da Fábrica mudam a cada partida.</p>';
+    return h + "</div>";
   }
 
   /* ---------------- ato 1 ---------------- */
@@ -1080,7 +1670,7 @@ const REFERENCIAS = [
   function insignias() {
     var ganhas = capitulosConcluidos();
     var h = '<div class="insignias">';
-    ATO1.capitulos.forEach(function (c, i) {
+    capsAtivos().forEach(function (c, i) {
       h += '<span class="insignia' + (i < ganhas ? " on" : "") + '" title="' + esc(c.nome) + '" aria-label="' + esc(c.nome) + (i < ganhas ? ", conquistada" : ", ainda não") + '">' + c.icone + "</span>";
     });
     return h + "</div>";
@@ -1097,7 +1687,8 @@ const REFERENCIAS = [
     var a = S.a1;
     var h = '<div class="painel"><div class="in">' + medidores() + insignias() + "</div></div>";
     h += '<div class="wrap"><div class="chat">';
-    ATO1.abertura.forEach(function (m) { h += bolha(m); });
+    var nCaps = extenso(PASSOS1.length ? capsAtivos().length : 6);
+    ATO1.abertura.forEach(function (m) { h += bolha(m.replace(/São seis técnicas e seis insígnias/, "São " + nCaps + " técnicas e " + nCaps + " insígnias")); });
     for (var j = 0; j < a.i; j++) {
       var passo = PASSOS1[j];
       var op = passo.p.opcoes[a.escolhas[j]];
@@ -1108,6 +1699,13 @@ const REFERENCIAS = [
       h += bolha(op.resp, recente.trim());
       if (passo.ultimo) {
         h += '<div class="ganhou' + recente + '"><strong>' + passo.cap.icone + " Insígnia: " + passo.cap.nome + "</strong><br>" + passo.cap.definicao + "</div>";
+        var pl = S.a1.plant && S.a1.plant[passo.pos];
+        if (pl !== undefined && PLANTOES[pl]) {
+          var P = PLANTOES[pl];
+          h += '<div class="plantao' + recente + '"><span class="rot">📟 Plantão da Fábrica</span>' + P.t +
+            ' <span class="efeito">' + (P.seg >= 0 ? "+" : "") + num(P.seg) + " seguidores" + (P.cred ? ", credibilidade " + (P.cred > 0 ? "+" : "") + P.cred : "") + "</span>" +
+            '<span class="lado">' + P.lado + "</span></div>";
+        }
       }
     }
     if (a.i < PASSOS1.length) {
@@ -1126,11 +1724,11 @@ const REFERENCIAS = [
     return h;
   }
   function capituloTit(passo, ancora) {
-    return '<div class="capitulo' + (ancora ? " ancora" : "") + '"><span class="num">Técnica ' + (passo.ci + 1) + " de " + ATO1.capitulos.length + "</span>" + passo.cap.nome + "</div>";
+    return '<div class="capitulo' + (ancora ? " ancora" : "") + '"><span class="num">Técnica ' + (passo.pos + 1) + " de " + capsAtivos().length + "</span>" + passo.cap.nome + "</div>";
   }
 
   function ganhosPorCapitulo() {
-    var g = ATO1.capitulos.map(function () { return 0; });
+    var g = TODAS_CAPS.map(function () { return 0; });
     for (var j = 0; j < S.a1.escolhas.length; j++) {
       var passo = PASSOS1[j];
       if (!passo) continue;
@@ -1147,7 +1745,7 @@ const REFERENCIAS = [
     h += "<p>A técnica que mais rendeu seguidores para vocês foi <strong>" + cap.icone + " " + esc(cap.nome) + "</strong>. Anotem: essa resposta vai para a plenária.</p>";
     h += insignias();
     h += '<h3 style="margin-top:1.2rem">O estrago</h3><ul class="estrago">';
-    ATO1.estrago.forEach(function (e) { h += "<li>" + e + "</li>"; });
+    ATO1.estrago.concat(S.cfg.dur === "maratona" ? ESTRAGO_EXTRA : []).forEach(function (e) { h += "<li>" + e + "</li>"; });
     h += "</ul>";
     h += "<p>Guardem a última linha. Ela vai importar agora.</p>";
     h += '<button class="btn cherry" data-acao="a2intro">Trocar de lado</button>';
@@ -1161,7 +1759,7 @@ const REFERENCIAS = [
     var h = '<div class="wrap">';
     h += '<div class="topo"><span>Ato 2</span><span>Nova aba</span></div>';
     h += '<h2 tabindex="-1">Agora vocês checam</h2>';
-    h += "<p>Quatro conteúdos vão chegar ao celular de vocês. Alguns foram fabricados com as técnicas que vocês acabaram de praticar; outros são verdadeiros. Quantos de cada, vocês não sabem, e o sorteio muda de dupla para dupla.</p>";
+    h += "<p>" + (S.cfg.dur === "maratona" ? "Oito" : "Quatro") + " conteúdos vão chegar ao celular de vocês. Alguns foram fabricados com " + (jogouAto1() ? "as técnicas que vocês acabaram de praticar" : "as técnicas da Fábrica de boatos") + "; outros são verdadeiros. Quantos de cada, vocês não sabem, e o sorteio muda a cada partida.</p>";
     h += "<p>Cada caso tem um tempo curto de apuração, marcado por bolinhas. Cada coisa que vocês fizerem gasta uma bolinha e rende uma carta de evidência.</p>";
     h += "<p>No fim de cada caso vem o veredicto, na escala da disciplina, com o grau de confiança. Veredicto sem evidência não vale: vocês vão apontar pelo menos uma carta.</p>";
     h += '<div class="bloco"><h3>A escala</h3><div class="chips">';
@@ -1222,7 +1820,47 @@ const REFERENCIAS = [
     });
     return out + "</svg>";
   }
+  function maqueteNova(caso) {
+    var d = caso.mockData || {};
+    if (caso.mock === "zapgen") {
+      var h = '<div class="mock m-zap"><span class="selo">Simulação didática</span>' +
+        '<div class="cab">' + esc(d.grupo) + "<small>" + esc(d.sub || "") + "</small></div><div class=\"corpo\">";
+      (d.bolhas || []).forEach(function (b) {
+        h += '<div class="bolha">' + (b.enc ? '<div class="enc">↪ Encaminhada com frequência</div>' : "") +
+          (d.privado ? "" : '<div class="autor">' + esc(b.autor) + "</div>");
+        if (b.audio) h += '<div class="audio"><span class="play">▶</span>' + svgOnda() + '<span class="dur">' + esc(b.audio) + "</span></div>";
+        if (b.texto) h += "<p>" + esc(b.texto) + "</p>";
+        h += '<span class="hora">' + esc(b.hora || "") + "</span></div>";
+      });
+      return h + "</div></div>";
+    }
+    if (caso.mock === "chamada") {
+      return '<div class="mock m-chamada' + (d.corporativo ? " corp" : "") + '"><span class="selo">Simulação didática</span>' +
+        '<div class="quem">' + esc(d.nome) + "<small>" + esc(d.info) + "</small></div>" +
+        '<div class="tela">' + svgRetrato() + '<span class="ruido"></span></div>' +
+        '<p class="legenda">“' + esc(d.legenda) + '”</p>' +
+        '<div class="botoes"><span>🎤</span><span>📷</span><span class="desl">✆</span></div></div>';
+    }
+    if (caso.mock === "rede") {
+      return '<div class="mock m-rede"><span class="selo">Simulação didática</span>' +
+        '<div class="cab-r"><span class="av"></span><span><strong>' + esc(d.nome) + (d.selo ? ' <span class="ver">✔</span>' : "") + "</strong><small>" + esc(d.handle) + "</small></span></div>" +
+        "<p>" + esc(d.texto) + "</p>" +
+        (d.video ? '<div class="video">' + svgRetrato() + '<span class="play">▶</span><span class="dur">' + esc(d.video) + "</span></div>" : "") +
+        '<div class="met">' + esc(d.metricas) + "</div></div>";
+    }
+    if (caso.mock === "player") {
+      var f = "";
+      (d.faixas || []).forEach(function (x, i) { f += "<li><span>" + (i + 1) + "</span>" + esc(x) + "</li>"; });
+      return '<div class="mock m-player"><span class="selo">Simulação didática</span>' +
+        '<div class="capa-p"><span class="disco">🌻</span><div><strong>' + esc(d.artista) + "</strong><small>" + esc(d.ouvintes) + "</small></div></div>" +
+        '<p class="bio">' + esc(d.bio) + "</p><ol>" + f + "</ol>" +
+        (d.msg ? '<div class="msg-amigo">💬 ' + esc(d.msg) + "</div>" : "") + "</div>";
+    }
+    return null;
+  }
   function maquete(caso) {
+    var nova = maqueteNova(caso);
+    if (nova) return nova;
     if (caso.mock === "centro") {
       return '<div class="mock m-centro"><span class="selo">Simulação didática</span>' +
         '<div class="topo-uni"><span class="crista">UEV</span><span class="uni">Universidade Estadual do Vale<br><strong>Centro de Estudos do Sono</strong></span></div>' +
@@ -1307,6 +1945,9 @@ const REFERENCIAS = [
   }
 
   function rotuloVertical(caso) {
+    if (caso.mock === "chamada") return "nesta chamada";
+    if (caso.mock === "rede") return "neste post";
+    if (caso.mock === "player") return "nesta página";
     return caso.mock.indexOf("zap") === 0 ? "nesta conversa" : "neste site";
   }
   function cartaHTML(m, mostraTags, rotV) {
@@ -1338,7 +1979,7 @@ const REFERENCIAS = [
     h += "</div></fieldset>";
     h += '<p class="falta" id="falta"></p>';
     h += '<button class="btn" id="confirmar" data-acao="confirmar" disabled>Confirmar veredicto</button>';
-    if (feitos.length < caso.orcamento) h += '<button class="linkbtn" data-acao="voltarApurar">Voltar a apurar</button>';
+    if (feitos.length < orcamento(caso)) h += '<button class="linkbtn" data-acao="voltarApurar">Voltar a apurar</button>';
     h += "</section>";
     return h;
   }
@@ -1346,17 +1987,17 @@ const REFERENCIAS = [
   function telaCaso() {
     var caso = casoAtual();
     var feitos = S.a2.movs[caso.id] || [];
-    var resta = caso.orcamento - feitos.length;
-    var mostraTags = !caso.virada;
+    var resta = orcamento(caso) - feitos.length;
+    var mostraTags = mostraTagsDe(caso);
     var rotV = rotuloVertical(caso);
     var h = '<div class="wrap">';
     h += '<div class="topo"><span>Ato 2: nova aba</span><span>Caso ' + (S.a2.c + 1) + " de " + S.a2.ordem.length + "</span></div>";
     h += '<h2 class="caso-h" tabindex="-1">' + esc(caso.titulo) + "</h2>";
     h += '<p class="situacao">' + caso.situacao + "</p>";
     h += aparelho(caso, feitos);
-    h += '<div class="apuracao"><span class="rot">Tempo de apuração</span>' + bolinhas(caso.orcamento, feitos.length) + "</div>";
+    h += '<div class="apuracao"><span class="rot">Tempo de apuração</span>' + bolinhas(orcamento(caso), feitos.length) + "</div>";
     h += '<ul class="movs">';
-    caso.movimentos.forEach(function (m) {
+    movsDoCaso(caso).forEach(function (m) {
       var feito = feitos.indexOf(m.id) >= 0;
       h += '<li class="mov">';
       if (feito) {
@@ -1406,7 +2047,9 @@ const REFERENCIAS = [
     h += "</div>";
 
     h += '<div class="bloco"><h3>O que estava em jogo</h3><p>' + caso.revelacao + "</p>";
-    h += "<p><strong>Técnica:</strong> " + caso.tecnica + "</p></div>";
+    h += "<p><strong>Técnica:</strong> " + caso.tecnica + "</p>";
+    if (caso.fonte) h += '<p class="fonte-real"><strong>O caso real por trás:</strong> ' + caso.fonte + "</p>";
+    h += "</div>";
 
     h += '<div class="bloco"><h3>O caminho de vocês</h3><div class="caminho">';
     feitos.forEach(function (id) {
@@ -1420,14 +2063,14 @@ const REFERENCIAS = [
     h += "<li><span>" + (r.det.aceito ? "Veredicto que se sustenta" : "Veredicto que não se sustenta") + "</span><span>" + (r.det.aceito ? "2" : "0") + "</span></li>";
     h += "<li><span>" + (r.det.citou ? "Evidência decisiva apontada" : "Evidência decisiva não apontada") + "</span><span>" + (r.det.citou ? "1" : "0") + "</span></li>";
     h += "<li><span>" + (r.det.lateral ? "Pelo menos uma nova aba" : "Nenhuma nova aba") + "</span><span>" + (r.det.lateral ? "1" : "0") + "</span></li>";
-    if (r.det.penal) h += "<li><span>Confiança alta num veredicto que não se sustenta</span><span>perde 1</span></li>";
+    if (r.det.penal) h += "<li><span>Confiança alta num veredicto que não se sustenta</span><span>perde " + (r.det.penal === 2 ? "2" : "1") + "</span></li>";
     h += "<li><span>Total</span><span>" + r.pontos + " de 4</span></li>";
     h += "</ul></div>";
 
     if (caso.virada) h += '<button class="btn cherry" data-acao="virada">Continuar</button>';
     else if (!ultimo) h += '<button class="btn" data-acao="proximoCaso">Próximo caso</button>';
     else {
-      h += '<button class="btn cherry" data-acao="final">Ver o cartão da dupla</button>';
+      h += '<button class="btn cherry" data-acao="final">' + (DESAFIO ? "Ver o meu resultado" : "Ver o cartão da dupla") + '</button>';
       if (S.a2.extras.length) h += '<button class="btn ghost" data-acao="maisUm">Puxar mais um caso</button>';
     }
     h += "</div>";
@@ -1474,14 +2117,15 @@ const REFERENCIAS = [
     var linhas = [
       "Os dois lados do boato, Fundamentos de Jornalismo",
       "Dupla: " + (S.dupla || "sem nome"),
-      "Ato 1: " + num(S.a1.seg) + " seguidores, credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + ", técnica campeã " + cap.nome,
+      "Partida: " + nomeDe(DURACOES, S.cfg.dur) + ", " + nomeDe(DIFICULDADES, S.cfg.dif) + ", " + nomeDe(TEMAS, S.cfg.tema),
+      "Ato 1: " + (jogouAto1() && cap ? num(S.a1.seg) + " seguidores, credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + ", técnica campeã " + cap.nome : "não jogado"),
       "Caso 1, o instituto: " + plural(abasNoCaso1(), "nova aba", "novas abas", "nenhuma nova aba") + " antes de decidir",
       "Verdadeiros recebidos: " + c.vRecebidos + ", recusados: " + c.vRecusados,
       "Fabricados recebidos: " + c.fRecebidos + ", aceitos como verdadeiros: " + c.fAceitos,
       "Movimentos: " + c.lat + " em nova aba, " + c.ver + " dentro dos sites",
       "Pontos de checagem: " + c.pontos + " de " + c.jogados * 4,
       "Perfil: " + perfil.nome,
-      "Técnica mais vista no feed: " + (S.tecFeed === null || S.tecFeed === undefined ? "não marcada" : ATO1.capitulos[S.tecFeed].nome),
+      "Técnica mais vista no feed: " + (S.tecFeed === null || S.tecFeed === undefined ? "não marcada" : TODAS_CAPS[S.tecFeed].nome),
       "Fundamento apontado: " + (S.fund === null || S.fund === undefined ? "nenhum" : (S.fund + 1) + ". " + FUNDAMENTOS[S.fund].nome),
       "Por quê: " + ((S.fundPor || "").trim() || "sem justificativa"),
       "Resumo curto: V" + c.vRecebidos + "-" + c.vRecusados + " F" + c.fRecebidos + "-" + c.fAceitos + " A" + abasNoCaso1() + " P" + c.pontos
@@ -1524,9 +2168,12 @@ const REFERENCIAS = [
     b.push({ n: "h1", t: "Os dois lados do boato" });
     b.push({ n: "p", t: "Oficina de desinformação, Fundamentos de Jornalismo, PUC-Campinas, 2026/2." });
     b.push({ n: "p", t: "Dupla: " + (S.dupla || "sem nome") + (S.concluido ? ". Concluída em " + S.concluido + "." : ".") });
+    b.push({ n: "p", t: "Partida: " + nomeDe(DURACOES, S.cfg.dur) + ", dificuldade " + nomeDe(DIFICULDADES, S.cfg.dif).toLowerCase() + ", foco " + nomeDe(TEMAS, S.cfg.tema).toLowerCase() + "." });
     b.push({ n: "h2", t: "Ato 1, a fábrica" });
-    b.push({ n: "p", t: num(S.a1.seg) + " seguidores e credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + " de 100." });
-    b.push({ n: "p", t: "Técnica que mais rendeu seguidores: " + cap.nome + "." });
+    if (jogouAto1() && cap) {
+      b.push({ n: "p", t: num(S.a1.seg) + " seguidores e credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + " de 100, em " + capsAtivos().length + " técnicas." });
+      b.push({ n: "p", t: "Técnica que mais rendeu seguidores: " + cap.nome + "." });
+    } else b.push({ n: "p", t: "Não jogado (partida rápida)." });
     b.push({ n: "h2", t: "Ato 2, nova aba" });
     b.push({ n: "p", t: "Casos verdadeiros recebidos: " + c.vRecebidos + ". Recusados: " + c.vRecusados + "." });
     b.push({ n: "p", t: "Casos fabricados recebidos: " + c.fRecebidos + ". Aceitos como verdadeiros: " + c.fAceitos + "." });
@@ -1534,7 +2181,7 @@ const REFERENCIAS = [
     b.push({ n: "p", t: "Pontos de checagem: " + c.pontos + " de " + c.jogados * 4 + ". Perfil: " + perfil.nome + "." });
     b.push({ n: "p", t: "Resumo curto: V" + c.vRecebidos + "-" + c.vRecusados + " F" + c.fRecebidos + "-" + c.fAceitos + " A" + abasNoCaso1() + " P" + c.pontos + "." });
     b.push({ n: "h2", t: "Para a plenária" });
-    b.push({ n: "p", t: "Técnica mais vista no feed: " + (S.tecFeed === null || S.tecFeed === undefined ? "não marcada" : ATO1.capitulos[S.tecFeed].nome) + "." });
+    b.push({ n: "p", t: "Técnica mais vista no feed: " + (S.tecFeed === null || S.tecFeed === undefined ? "não marcada" : TODAS_CAPS[S.tecFeed].nome) + "." });
     b.push({ n: "p", t: "Fundamento apontado: " + (S.fund === null || S.fund === undefined ? "nenhum" : (S.fund + 1) + ". " + FUNDAMENTOS[S.fund].nome) + "." });
     b.push({ n: "p", t: "Por quê: " + ((S.fundPor || "").trim() || "sem justificativa") });
     b.push({ n: "h2", t: "Detalhe por caso" });
@@ -1754,6 +2401,7 @@ const REFERENCIAS = [
     var perfil = perfilAtual(c);
     var latA = abasNoCaso1();
 
+    if (DESAFIO) return telaFinalDesafio();
     var h = '<div class="wrap"><h2 tabindex="-1">Cartão da dupla</h2>';
     h += '<div class="cartao"><div class="dupla">' + esc(S.dupla || "Dupla sem nome") + "</div>";
 
@@ -1761,9 +2409,10 @@ const REFERENCIAS = [
     h += "<p>Caso 1, o instituto: " + (latA === 0 ? "não abrimos <strong>nenhuma</strong> nova aba" : "abrimos <strong>" + plural(latA, "nova aba", "novas abas") + "</strong>") + " antes de decidir.</p>";
     h += "<p>Recebemos <strong>" + plural(c.vRecebidos, "caso verdadeiro", "casos verdadeiros") + "</strong> e recusamos <strong>" + c.vRecusados + "</strong>.</p>";
     h += "<p>Recebemos <strong>" + plural(c.fRecebidos, "caso fabricado", "casos fabricados") + "</strong> e aceitamos <strong>" + c.fAceitos + "</strong> como verdadeiros.</p>";
-    h += "<p>Técnica que mais rendeu seguidores no Ato 1: <strong>" + esc(cap.nome) + "</strong>.</p></div></section>";
+    if (jogouAto1() && cap) h += "<p>Técnica que mais rendeu seguidores no Ato 1: <strong>" + esc(cap.nome) + "</strong>.</p>";
+    h += "</div></section>";
 
-    h += "<section><h3>Ato 1: a fábrica</h3><p>" + num(S.a1.seg) + " seguidores e credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + " de 100, com as seis insígnias.</p></section>";
+    if (jogouAto1()) h += "<section><h3>Ato 1: a fábrica</h3><p>" + num(S.a1.seg) + " seguidores e credibilidade " + Math.max(0, Math.min(100, S.a1.cred)) + " de 100, com as " + extenso(capsAtivos().length) + " insígnias.</p></section>";
 
     h += '<section><h3>Ato 2: nova aba</h3><table class="tabela"><tr><th>Caso</th><th>Veredicto</th><th>Confiança</th></tr>';
     S.a2.ordem.forEach(function (id) {
@@ -1777,14 +2426,14 @@ const REFERENCIAS = [
 
     h += '<section class="perguntas"><h3>Para a plenária</h3>';
 
-    h += "<p>Qual das seis técnicas do Ato 1 vocês mais veem no feed real?</p>";
+    h += "<p>Qual destas técnicas vocês mais veem no feed real?</p>";
     h += '<div class="chips">';
-    ATO1.capitulos.forEach(function (cap2, i) {
+    TODAS_CAPS.forEach(function (cap2, i) {
       h += '<button class="chip-b" data-acao="tec" data-i="' + i + '" aria-pressed="' + (S.tecFeed === i ? "true" : "false") + '">' + cap2.icone + " " + esc(cap2.nome) + "</button>";
     });
     h += "</div>";
     if (S.tecFeed !== null && S.tecFeed !== undefined) {
-      var capSel = ATO1.capitulos[S.tecFeed];
+      var capSel = TODAS_CAPS[S.tecFeed];
       h += '<div class="eco"><strong>' + esc(capSel.nome) + ".</strong> " + capSel.definicao + " Anotado. Na plenária, vocês entram com um exemplo do feed de vocês.</div>";
     }
 
@@ -1810,6 +2459,38 @@ const REFERENCIAS = [
     h += blocoEntrega();
     if (S.a2.extras.length) h += '<button class="btn" data-acao="maisUm">Puxar mais um caso</button>';
     h += '<button class="btn ghost" data-acao="recomecar">Jogar de novo</button></div>';
+    return h;
+  }
+
+  function textoDesafio() {
+    var c = contas(), max = c.jogados * 4;
+    var url = location.origin + location.pathname + "?desafio";
+    return "Fiz " + c.pontos + " de " + max + " pontos em “Os dois lados do boato” (" + nomeDe(DURACOES, S.cfg.dur).toLowerCase() + ", dificuldade " + nomeDe(DIFICULDADES, S.cfg.dif).toLowerCase() + "). Aceitei " + c.fAceitos + " de " + c.fRecebidos + " casos fabricados e recusei " + c.vRecusados + " de " + c.vRecebidos + " verdadeiros. Você separa melhor? " + url;
+  }
+  function telaFinalDesafio() {
+    var c = contas(), perfil = perfilAtual(c), cap = tecnicaCampea(), max = c.jogados * 4;
+    var h = '<div class="wrap"><h2 tabindex="-1">' + (S.dupla ? "Resultado de " + esc(S.dupla) : "Seu resultado") + "</h2>";
+    h += '<div class="cartao"><div class="placar"><div><span class="rot muted small">Pontos de checagem</span><div class="n">' + c.pontos + " de " + max + "</div></div>";
+    h += '<div><span class="rot muted small">Abas abertas</span><div class="n">' + c.lat + "</div></div></div>";
+    h += '<p class="small muted">Partida ' + nomeDe(DURACOES, S.cfg.dur).toLowerCase() + ", dificuldade " + nomeDe(DIFICULDADES, S.cfg.dif).toLowerCase() + ", foco " + nomeDe(TEMAS, S.cfg.tema).toLowerCase() + ".</p>";
+    h += '<p class="perfil-nome">' + perfil.nome + "</p><p>" + perfil.t + "</p>";
+    h += '<table class="tabela"><tr><th>Caso</th><th>Veredicto</th></tr>';
+    S.a2.ordem.forEach(function (id) {
+      var caso = casoPorId(id), r = S.a2.veredictos[id];
+      h += "<tr><td>" + esc(caso.titulo) + "</td><td>" + (r ? '<span class="' + (r.det.aceito ? "ok" : "nok") + '">' + (r.det.aceito ? "✓ " : "✗ ") + nomeVeredicto(r.v) + "</span>" : "sem veredicto") + "</td></tr>";
+    });
+    h += "</table>";
+    if (jogouAto1() && cap) h += "<p>Na Fábrica: " + num(S.a1.seg) + " seguidores; a técnica que mais rendeu foi " + esc(cap.nome) + ".</p>";
+    h += "</div>";
+    h += '<section class="entrega"><h3>Desafie alguém</h3><p class="small muted">Mande o seu placar para quem você acha que cai, ou que não cai, em boato.</p>';
+    if (navigator.share) h += '<button class="btn cherry" data-acao="desafiar">Desafiar alguém</button>';
+    h += '<button class="btn' + (navigator.share ? " ghost" : " cherry") + '" data-acao="copiarDesafio">Copiar o desafio</button>';
+    h += '<p class="falta" id="copiado"></p><textarea class="resumo-cru" id="resumo-cru" readonly>' + esc(textoDesafio()) + "</textarea></section>";
+    h += '<section class="refs"><h3>Referências</h3>';
+    REFERENCIAS.forEach(function (r) { h += "<p>" + r + "</p>"; });
+    h += "<p>Jogo criado pelo Prof. Artur Araujo para a oficina de desinformação de Fundamentos de Jornalismo (PUC-Campinas). Nomes, lugares, empresas, sites e agências são fictícios; as técnicas são reais, e os casos novos se inspiram em reportagens de 2026, citadas em cada um.</p></section>";
+    if (S.a2.extras.length) h += '<button class="btn" data-acao="maisUm">Puxar mais um caso</button>';
+    h += '<button class="btn ghost" data-acao="recomecar">Jogar de novo, com outro sorteio</button></div>';
     return h;
   }
 
@@ -1945,6 +2626,13 @@ const REFERENCIAS = [
   document.addEventListener("change", function (ev) {
     var t = ev.target;
     if (!t.name) return;
+    if (t.name === "dur" || t.name === "dif" || t.name === "tema") {
+      S.cfg[t.name] = t.value;
+      var lista = t.name === "dur" ? DURACOES : (t.name === "dif" ? DIFICULDADES : TEMAS);
+      var el = document.getElementById("t-" + t.name);
+      lista.forEach(function (o) { if (o.id === t.value && el) el.textContent = o.t || ""; });
+      return;
+    }
     if (t.name === "ver") rascunho.v = t.value;
     else if (t.name === "conf") rascunho.conf = t.value;
     else if (t.name === "carta") {
@@ -1964,14 +2652,20 @@ const REFERENCIAS = [
     if (a === "comecar") {
       var inp = document.getElementById("dupla");
       var nome = (inp.value || "").trim();
-      if (nome.length < 2) {
+      if (nome.length < 2 && !DESAFIO) {
         document.getElementById("falta-dupla").textContent = "Escrevam os nomes da dupla para o cartão final.";
         inp.focus();
         return;
       }
-      S.dupla = nome; S.tela = "a1"; salvar(); render("topo"); return;
+      S.dupla = nome;
+      if (S.cfg.dur === "rapida") { S.a1.caps = []; montaPassos(); S.tela = "a2intro"; }
+      else {
+        S.a1.caps = S.cfg.dur === "maratona" ? TODAS_CAPS.map(function (c, i) { return i; }) : ATO1.capitulos.map(function (c, i) { return i; });
+        montaPassos(); S.tela = "a1";
+      }
+      salvar(); render("topo"); return;
     }
-    if (a === "continuar") { S = salvo; salvo = null; render("topo"); return; }
+    if (a === "continuar") { S = salvo; salvo = null; montaPassos(); render("topo"); return; }
     if (a === "zerar") { apagar(); salvo = null; S = novo(); render("topo"); return; }
     if (a === "escolher") {
       var k = Number(b.getAttribute("data-i"));
@@ -1982,7 +2676,21 @@ const REFERENCIAS = [
       S.a1.cred = Math.max(0, Math.min(100, S.a1.cred + op.cred));
       S.a1.escolhas.push(k);
       S.a1.i++;
-      pendente = { de: de, para: S.a1.seg, delta: op.seg };
+      var deltaTot = op.seg;
+      if (passo.ultimo) {
+        if (!S.a1.usados) S.a1.usados = [];
+        if (!S.a1.plant) S.a1.plant = {};
+        var livres = PLANTOES.map(function (p, i) { return i; }).filter(function (i) { return S.a1.usados.indexOf(i) < 0; });
+        if (livres.length) {
+          var sorteado = livres[Math.floor(Math.random() * livres.length)];
+          S.a1.usados.push(sorteado);
+          S.a1.plant[passo.pos] = sorteado;
+          S.a1.seg = Math.max(0, S.a1.seg + PLANTOES[sorteado].seg);
+          S.a1.cred = Math.max(0, Math.min(100, S.a1.cred + PLANTOES[sorteado].cred));
+          deltaTot += PLANTOES[sorteado].seg;
+        }
+      }
+      pendente = { de: de, para: S.a1.seg, delta: deltaTot };
       salvar(); render("ancora"); return;
     }
     if (a === "fimAto1") { S.tela = "a1fim"; salvar(); render("topo"); return; }
@@ -1997,7 +2705,7 @@ const REFERENCIAS = [
       var caso = casoAtual();
       var id = b.getAttribute("data-id");
       var feitos = S.a2.movs[caso.id] || (S.a2.movs[caso.id] = []);
-      if (feitos.indexOf(id) >= 0 || feitos.length >= caso.orcamento) return;
+      if (feitos.indexOf(id) >= 0 || feitos.length >= orcamento(caso)) return;
       feitos.push(id);
       abaRecente = id;
       salvar(); render(); abaRecente = null; return;
@@ -2011,8 +2719,8 @@ const REFERENCIAS = [
       var decisivas = c2.movimentos.filter(function (m) { return m.decisiva; }).map(function (m) { return m.id; });
       var citou = rascunho.cartas.some(function (x) { return decisivas.indexOf(x) >= 0; });
       var lateral = feitos2.some(function (x) { return movDe(c2, x).tipo === "L"; });
-      var penal = !aceito && rascunho.conf === "Alta";
-      var pts = (aceito ? 2 : 0) + (citou ? 1 : 0) + (lateral ? 1 : 0) - (penal ? 1 : 0);
+      var penal = !aceito && rascunho.conf === "Alta" ? (S.cfg.dif === "plantao" ? 2 : 1) : 0;
+      var pts = (aceito ? 2 : 0) + (citou ? 1 : 0) + (lateral ? 1 : 0) - penal;
       S.a2.veredictos[c2.id] = {
         v: rascunho.v, conf: rascunho.conf, cartas: rascunho.cartas.slice(),
         pontos: Math.max(0, pts), det: { aceito: aceito, citou: citou, lateral: lateral, penal: penal }
@@ -2030,6 +2738,7 @@ const REFERENCIAS = [
     if (a === "maisUm") {
       if (!S.a2.extras.length) return;
       S.a2.ordem.push(S.a2.extras.shift());
+      embaralhaMovs(S.a2.ordem[S.a2.ordem.length - 1]);
       S.a2.c = S.a2.ordem.length - 1;
       S.a2.fase = "explorar"; S.tela = "caso";
       rascunho = { v: null, conf: null, cartas: [] };
@@ -2064,6 +2773,20 @@ const REFERENCIAS = [
       }
       return;
     }
+    if (a === "desafiar") {
+      try { navigator.share({ title: "Os dois lados do boato", text: textoDesafio() }).then(function () { avisa("Desafio enviado."); }, function () {}); } catch (e) {}
+      return;
+    }
+    if (a === "copiarDesafio") {
+      var ar = document.getElementById("resumo-cru"), tx = textoDesafio();
+      var okD = function () { avisa("Copiado. Agora é só colar para quem você quer desafiar."); };
+      var falhouD = function () { avisa("O navegador não deixou copiar. Copie o texto abaixo à mão."); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(okD, function () { copiaAntiga(ar, okD, falhouD); });
+        else copiaAntiga(ar, okD, falhouD);
+      } catch (e) { copiaAntiga(ar, okD, falhouD); }
+      return;
+    }
     if (a === "verCartao") { S.tela = "final"; salvar(); render("topo"); return; }
     if (a === "copiar") {
       var area = document.getElementById("resumo-cru");
@@ -2090,6 +2813,7 @@ const REFERENCIAS = [
     }
   });
 
+  montaPassos();
   render("topo");
 })();
 
