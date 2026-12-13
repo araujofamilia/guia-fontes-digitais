@@ -135,6 +135,31 @@
             margin-bottom: 1.5rem;
         }
 
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
         .changelog-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
@@ -409,11 +434,16 @@
             <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 8 de novembro de 2026 · edição piloto · Atualizado em 10 de dezembro de 2026</div>
             <div class="changelog">
                 <span class="changelog-label">O que mudou</span>
-                10 de dezembro de 2026: 21 referências novas, de 15 para 36. Entram 9 livros (Austin e Fisher Liu, Tachkova, Pyle e Sellnow, Hearit, Koerber, Simon, Gong e outros, o Handbook internacional de Schwarz, Seeger e Kim e a coletânea da FACOS-UFSM), 3 artigos internacionais e uma seção nova de pesquisa brasileira, com 9 itens em acesso aberto. Três correções: o Coombs passa à 7ª edição, o <em>Media and Crisis Communication</em> ganha ano e ISBN certos e o artigo da Public Relations Review ganha autoria.<br>
-                8 de novembro de 2026: primeira edição, com 15 referências entre livros de teoria, artigos centrais e pesquisa recente de 2024 a 2026.
-                <span class="hit-counter-inline">
+                <div class="changelog-atual">10 de dezembro de 2026: 21 referências novas, de 15 para 36. Entram 9 livros (Austin e Fisher Liu, Tachkova, Pyle e Sellnow, Hearit, Koerber, Simon, Gong e outros, o Handbook internacional de Schwarz, Seeger e Kim e a coletânea da FACOS-UFSM), 3 artigos internacionais e uma seção nova de pesquisa brasileira, com 9 itens em acesso aberto. Três correções: o Coombs passa à 7ª edição, o <em>Media and Crisis Communication</em> ganha ano e ISBN certos e o artigo da Public Relations Review ganha autoria.</div>
+                <details class="changelog-anteriores">
+                    <summary>Mudanças anteriores</summary>
+                    <p>8 de novembro de 2026: primeira edição, com 15 referências entre livros de teoria, artigos centrais e pesquisa recente de 2024 a 2026.</p>
+                </details>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
                     <img src="https://hits.sh/araujofamilia.github.io/guia-fontes-digitais/referencias-gestao-crise.svg?style=flat-square&amp;label=leituras&amp;color=0e1420&amp;labelColor=00776e" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
-                </span>
+                    </span>
+                </div>
             </div>
             <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-refs">...</div><div class="stat-label">Referências</div></div><div class="stat"><div class="stat-number" id="stat-livros">...</div><div class="stat-label">Livros</div></div><div class="stat"><div class="stat-number" id="stat-recentes">...</div><div class="stat-label">Publicadas desde 2024</div></div></div>
         </header>
