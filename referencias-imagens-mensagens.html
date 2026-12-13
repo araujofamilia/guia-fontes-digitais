@@ -128,6 +128,31 @@
             margin-bottom: 1.5rem;
         }
 
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
         .changelog-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
@@ -413,11 +438,16 @@
             <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 10 de dezembro de 2026 · edição piloto</div>
             <div class="changelog">
                 <span class="changelog-label">O que mudou</span>
-                11 de dezembro de 2026: entra Dondis, <em>Sintaxe da linguagem visual</em>, entre os clássicos; a lista passa a 20 referências.<br>
-                10 de dezembro de 2026: primeira edição, com 19 referências em cinco grupos: bibliografia básica, clássicos, semiótica social e comunicação visual, lançamentos de 2025 a 2027 e pesquisa brasileira recente.
-                <span class="hit-counter-inline">
+                <div class="changelog-atual">11 de dezembro de 2026: entra Dondis, <em>Sintaxe da linguagem visual</em>, entre os clássicos; a lista passa a 20 referências.</div>
+                <details class="changelog-anteriores">
+                    <summary>Mudanças anteriores</summary>
+                    <p>10 de dezembro de 2026: primeira edição, com 19 referências em cinco grupos: bibliografia básica, clássicos, semiótica social e comunicação visual, lançamentos de 2025 a 2027 e pesquisa brasileira recente.</p>
+                </details>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
                     <img src="https://hits.sh/araujofamilia.github.io/guia-fontes-digitais/referencias-imagens-mensagens.svg?style=flat-square&amp;label=leituras&amp;color=0e1420&amp;labelColor=8c3b2a" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
-                </span>
+                    </span>
+                </div>
             </div>
             <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-refs">...</div><div class="stat-label">Referências</div></div><div class="stat"><div class="stat-number" id="stat-livros">...</div><div class="stat-label">Livros</div></div><div class="stat"><div class="stat-number" id="stat-recentes">...</div><div class="stat-label">Publicadas desde 2024</div></div></div>
         </header>
