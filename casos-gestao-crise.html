@@ -135,6 +135,31 @@
             margin-bottom: 1.5rem;
         }
 
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
         .changelog-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
@@ -409,11 +434,16 @@
             <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 8 de novembro de 2026 · edição piloto · Atualizado em 10 de dezembro de 2026</div>
             <div class="changelog">
                 <span class="changelog-label">O que mudou</span>
-                10 de dezembro de 2026: novo par, a ordem da resposta, com os vazamentos de dados no iFood e na Pluxee em novembro de 2026, apoiado em 7 fontes de imprensa; desdobramentos datados nos casos da Americanas (acusação da CVM à auditoria PwC e intimação de 31 acusados) e da Samarco (protesto dos 11 anos, contrato com a FGV para R$ 1,907 bilhão e recurso em Londres), com 5 fontes novas, uma delas primária (MPMG). O arquivo passa a ter 5 casos em 3 entradas e ganha 12 fontes.<br>
-                8 de novembro de 2026: primeira edição, em caráter piloto, com 3 casos em 2 entradas, para testar o formato antes de ampliar o arquivo.
-                <span class="hit-counter-inline">
+                <div class="changelog-atual">10 de dezembro de 2026: novo par, a ordem da resposta, com os vazamentos de dados no iFood e na Pluxee em novembro de 2026, apoiado em 7 fontes de imprensa; desdobramentos datados nos casos da Americanas (acusação da CVM à auditoria PwC e intimação de 31 acusados) e da Samarco (protesto dos 11 anos, contrato com a FGV para R$ 1,907 bilhão e recurso em Londres), com 5 fontes novas, uma delas primária (MPMG). O arquivo passa a ter 5 casos em 3 entradas e ganha 12 fontes.</div>
+                <details class="changelog-anteriores">
+                    <summary>Mudanças anteriores</summary>
+                    <p>8 de novembro de 2026: primeira edição, em caráter piloto, com 3 casos em 2 entradas, para testar o formato antes de ampliar o arquivo.</p>
+                </details>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
                     <img src="https://hits.sh/araujofamilia.github.io/guia-fontes-digitais/casos-gestao-crise.svg?style=flat-square&amp;label=leituras&amp;color=0e1420&amp;labelColor=00776e" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
-                </span>
+                    </span>
+                </div>
             </div>
             <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-casos">...</div><div class="stat-label">Casos no arquivo</div></div><div class="stat"><div class="stat-number" id="stat-pares">...</div><div class="stat-label">Pares para ler lado a lado</div></div><div class="stat"><div class="stat-number" id="stat-fases">...</div><div class="stat-label">Fases do ciclo ilustradas</div></div></div>
         </header>
