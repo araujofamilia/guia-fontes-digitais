@@ -128,6 +128,31 @@
             margin-bottom: 1.5rem;
         }
 
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
         .changelog-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
@@ -413,10 +438,12 @@
             <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 10 de dezembro de 2026 · edição piloto</div>
             <div class="changelog">
                 <span class="changelog-label">O que mudou</span>
-                10 de dezembro de 2026: primeira edição, em caráter piloto, com 5 casos em 3 entradas (dois pares e um caso isolado) e a primeira resenha de filme, para testar o formato antes de ampliar o arquivo. Cada entrada traz botões para ver as imagens na fonte, um diagrama de análise e, onde há, fotos de licença livre com crédito.
-                <span class="hit-counter-inline">
+                <div class="changelog-atual">10 de dezembro de 2026: primeira edição, em caráter piloto, com 5 casos em 3 entradas (dois pares e um caso isolado) e a primeira resenha de filme, para testar o formato antes de ampliar o arquivo. Cada entrada traz botões para ver as imagens na fonte, um diagrama de análise e, onde há, fotos de licença livre com crédito.</div>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
                     <img src="https://hits.sh/araujofamilia.github.io/guia-fontes-digitais/casos-imagens-mensagens.svg?style=flat-square&amp;label=leituras&amp;color=0e1420&amp;labelColor=8c3b2a" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
-                </span>
+                    </span>
+                </div>
             </div>
             <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-casos">...</div><div class="stat-label">Casos no arquivo</div></div><div class="stat"><div class="stat-number" id="stat-pares">...</div><div class="stat-label">Pares para ler lado a lado</div></div><div class="stat"><div class="stat-number" id="stat-resenhas">...</div><div class="stat-label">Resenhas de filmes</div></div></div>
         </header>
