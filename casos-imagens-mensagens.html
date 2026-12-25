@@ -213,6 +213,47 @@
             max-width: 720px;
         }
 
+        .indice {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .indice h3 {
+            font-size: 0.95rem;
+            color: var(--accent);
+            margin: 1.1rem 0 0.3rem;
+        }
+
+        .indice details {
+            border-top: 1px solid var(--line);
+            padding: 0.5rem 0;
+        }
+
+        .indice summary {
+            cursor: pointer;
+        }
+
+        .indice ul {
+            margin: 0.5rem 0 0.3rem 1.6rem;
+        }
+
+        .indice li {
+            margin: 0.25rem 0;
+        }
+
+        .indice a {
+            color: var(--accent);
+        }
+
+        .indice-n {
+            color: var(--muted);
+            font-size: 0.8em;
+            white-space: nowrap;
+        }
+
         .toolbar {
             background: var(--card);
             border: 1px solid var(--line);
@@ -440,9 +481,10 @@
             <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Publicado em 10 de dezembro de 2026 · edição piloto</div>
             <div class="changelog">
                 <span class="changelog-label">O que mudou</span>
-                <div class="changelog-atual">25 de dezembro de 2026, sétima atualização do dia: entra um caso isolado, de arte e design: os onze touros de Picasso (1945 e 1946) e o uso que a Apple fez deles para ensinar clareza. O caso mostra que a série não foi uma subtração contínua, conta por que a Apple devolveu botões ao controle remoto em 2021, lê a passagem da imagem ao diagrama com Peirce e a ideia de &ldquo;essência&rdquo; com Barthes, e confronta a simplificação com a pesquisa sobre desenhos e logotipos. Entram duas fotos de licença livre, um diagrama e 18 fontes. O arquivo passa a 23 casos em 15 entradas (oito pares e sete casos isolados), além da resenha de filme.</div>
+                <div class="changelog-atual">25 de dezembro de 2026, oitava atualização do dia: entra o índice por conceito, para achar o caso certo na hora de preparar a aula. São 16 conceitos, de Peirce, Barthes, Greimas, Floch, Saussure e McCracken, cada um com uma definição curta e a lista das entradas que o trabalham. O índice sai das leituras já publicadas e não acrescenta caso novo: o arquivo continua com 23 casos em 15 entradas, além da resenha de filme.</div>
                 <details class="changelog-anteriores">
                     <summary>Mudanças anteriores</summary>
+                    <p>25 de dezembro de 2026, sétima atualização do dia: entra um caso isolado, de arte e design: os onze touros de Picasso (1945 e 1946) e o uso que a Apple fez deles para ensinar clareza. O caso mostra que a série não foi uma subtração contínua, conta por que a Apple devolveu botões ao controle remoto em 2021, lê a passagem da imagem ao diagrama com Peirce e a ideia de &ldquo;essência&rdquo; com Barthes, e confronta a simplificação com a pesquisa sobre desenhos e logotipos. Entram duas fotos de licença livre, um diagrama e 18 fontes. O arquivo passa a 23 casos em 15 entradas (oito pares e sete casos isolados), além da resenha de filme.</p>
                     <p>25 de dezembro de 2026, sexta atualização do dia: entra um caso isolado, de artes plásticas: o Royal Albert Hall datilografado por James Cook em 2023, em que a letra deixa de ser lida, vira traço e volta a formar nomes. O caso traz a ordem dos fatos até a encomenda, a leitura com Saussure e Peirce, a comparação com o painel de Peter Blake, a história da técnica desde 1893, o parentesco com a poesia concreta, duas imagens do Wikimedia Commons, um diagrama e 13 fontes. O arquivo passa a 22 casos em 14 entradas (oito pares e seis casos isolados), além da resenha de filme.</p>
                     <p>25 de dezembro de 2026, quinta atualização do dia: entra o oitavo par, o primeiro de artes plásticas: Jackson Pollock e Mark Rothko, e o que a pintura abstrata americana significou na Guerra Fria. A leitura parte das obras (o gesto como índice, a cor como ícone), passa pelo contraste com o realismo socialista (a relação semissimbólica de Floch) e chega ao símbolo de liberdade construído por museus e exposições, com Peirce, Barthes e a passagem de Pollock pela Bienal de São Paulo de 1957. O papel da CIA entra como contexto, com o que está documentado e o que se discute. Entram três imagens do Wikimedia Commons, um diagrama e 20 fontes. O arquivo passa a 21 casos em 13 entradas (oito pares e cinco casos isolados), além da resenha de filme.</p>
                     <p>25 de dezembro de 2026, quarta atualização do dia: entra um caso isolado, de ilustração de imprensa: a gravura dos homens-morcego da Lua, vendida pelo <em>New York Sun</em> em 1835, com uma legenda que citava uma revista já extinta. O caso traz o porquê, a leitura com Peirce e Barthes, a versão francesa como contraponto, duas gravuras em domínio público, um diagrama e as fontes. O arquivo passa a 19 casos em 12 entradas (sete pares e cinco casos isolados), além da resenha de filme.</p>
@@ -475,6 +517,31 @@
                 <div class="chips" id="chips" aria-label="Filtrar por tipo"></div>
             </div>
             <div id="no-results" class="no-results hidden">Nada corresponde à busca e ao filtro escolhidos. Apague a busca ou escolha Todos.</div>
+
+            <section class="indice" id="indice-por-conceito" aria-label="Índice por conceito">
+                <h2>Índice por conceito</h2>
+                <p class="grupo-desc">Para preparar a aula: escolha o conceito e abra os casos que o trabalham. Em cada lista, o primeiro é o mais direto para começar. A mesma entrada pode aparecer em mais de um conceito.</p>
+                <h3>Peirce</h3>
+                <details id="conceito-icone"><summary><strong>Ícone</strong>: representa por semelhança. <span class="indice-n">4 entradas</span></summary><ul><li><a href="#caso-o-que-o-publico-viu">Converse e Dior</a>: a semelhança que a Converse não quis e o público viu</li><li><a href="#caso-o-mesmo-suco-outro-copo">Payless e a falsa Palessi</a>: um nome que soa italiano sem ser</li><li><a href="#caso-a-parodia-do-poder">Prada</a>: a lapela que desenha um V no peito</li><li><a href="#caso-bone-azul">Boné azul</a>: a forma copiada do adversário</li></ul></details>
+                <details id="conceito-diagrama"><summary><strong>Diagrama</strong>: ícone que imita relações, não aparências. <span class="indice-n">3 entradas</span></summary><ul><li><a href="#caso-ate-onde-e-touro">Os touros de Picasso e a Apple</a>: o que sobra quando saem pelo, músculo e sombra</li><li><a href="#caso-de-onde-vem-o-sentido">SouGov e Crédit Mutuel</a>: três círculos entrelaçados que desenham união</li><li><a href="#caso-a-idade-como-assinatura">Itaú e Bmg</a>: um ator e um banco nascidos no mesmo ano</li></ul></details>
+                <details id="conceito-metafora"><summary><strong>Metáfora</strong>: ícone que aproxima duas coisas por um paralelo. <span class="indice-n">1 entrada</span></summary><ul><li><a href="#caso-a-tocha-que-era-cigarro">Tochas da liberdade</a>: o cigarro aceso que lembra a tocha</li></ul></details>
+                <details id="conceito-indice"><summary><strong>Índice</strong>: representa por ligação de fato, como a pegada. <span class="indice-n">5 entradas</span></summary><ul><li><a href="#caso-o-que-a-foto-prova">Menina do napalm e Salgado</a>: a foto prova a cena, mas não prova quem olhou</li><li><a href="#resenha-blow-up"><em>Blow-Up</em></a>: ampliar aproxima e dissolve a prova</li><li><a href="#caso-o-que-o-publico-viu">Converse e Dior</a>: os seis dedos da Dior como rastro de dois processos</li><li><a href="#caso-pollock-e-rothko">Pollock e Rothko</a>: a tinta que guarda o gesto do corpo</li><li><a href="#caso-a-letra-que-virou-teatro">Royal Albert Hall datilografado</a>: cada sinal prova que uma tecla bateu</li></ul></details>
+                <details id="conceito-simbolo"><summary><strong>Símbolo</strong>: significa por convenção, que alguém precisa aprender. <span class="indice-n">3 entradas</span></summary><ul><li><a href="#caso-de-onde-vem-o-sentido">SouGov e Crédit Mutuel</a>: os círculos trocaram de sentido sem trocar de forma</li><li><a href="#caso-o-22-da-pista">O 22 da pista</a>: o mesmo número em dois códigos, o da aviação e o das urnas</li><li><a href="#caso-figura-sai-do-logotipo">Jaguar e Cracker Barrel</a>: a figura que virou hábito e fez falta quando saiu</li></ul></details>
+                <details id="conceito-tres"><summary><strong>Ícone, índice e símbolo na mesma peça</strong>: para o exercício de separar em três colunas. <span class="indice-n">5 entradas</span></summary><ul><li><a href="#caso-o-mesmo-suco-outro-copo">Payless e a falsa Palessi</a>: endereço, nome e tapete vermelho</li><li><a href="#caso-a-idade-como-assinatura">Itaú e Bmg</a>: rastro do tempo, figura do avô e confiança</li><li><a href="#caso-o-22-da-pista">O 22 da pista</a>: um número pintado no chão</li><li><a href="#caso-a-parodia-do-poder">Prada</a>: ator, corte e palácio</li><li><a href="#caso-a-letra-que-virou-teatro">Royal Albert Hall datilografado</a>: três distâncias da mesma folha</li></ul></details>
+                <details id="conceito-categorias"><summary><strong>Primeiridade, secundidade e terceiridade</strong>: qualidade, existência e hábito. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-figura-sai-do-logotipo">Jaguar e Cracker Barrel</a>: as três camadas que a Jaguar rompeu de uma vez</li><li><a href="#caso-o-que-o-publico-viu">Converse e Dior</a>: o hábito de leitura que mudou com a IA</li></ul></details>
+                <details id="conceito-interpretante"><summary><strong>Interpretante</strong>: o efeito do signo em quem o lê. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-o-que-o-publico-viu">Converse e Dior</a>: quem completa a ligação é o público</li><li><a href="#resenha-blow-up"><em>Blow-Up</em></a>: quem interpreta faz parte do signo</li></ul></details>
+                <h3>Barthes</h3>
+                <details id="conceito-ancoragem"><summary><strong>Ancoragem</strong>: a palavra escolhe um sentido entre os possíveis. <span class="indice-n">4 entradas</span></summary><ul><li><a href="#caso-a-gravura-da-lua">Homens-morcego da Lua</a>: a legenda que ancora a imagem numa fonte extinta</li><li><a href="#caso-a-tocha-que-era-cigarro">Tochas da liberdade</a>: a expressão que ensina a ver um protesto</li><li><a href="#caso-de-onde-vem-o-sentido">SouGov e Crédit Mutuel</a>: a nota que diz &ldquo;pessoas no centro&rdquo;</li><li><a href="#caso-o-22-da-pista">O 22 da pista</a>: o que acontece quando a âncora pode ter faltado</li></ul></details>
+                <details id="conceito-conotacao"><summary><strong>Denotação e conotação</strong>: o que está ali e o que se soma a isso. <span class="indice-n">3 entradas</span></summary><ul><li><a href="#caso-o-que-a-foto-prova">Menina do napalm e Salgado</a>: a luz e a composição de Salgado somadas ao registro</li><li><a href="#caso-o-que-o-publico-viu">Converse e Dior</a>: a conotação que o público traz pronta</li><li><a href="#caso-figura-sai-do-logotipo">Jaguar e Cracker Barrel</a>: o que se perde quando fica só o nome</li></ul></details>
+                <details id="conceito-mito"><summary><strong>Mito</strong>: uma escolha que se apresenta como natureza. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-ate-onde-e-touro">Os touros de Picasso e a Apple</a>: a &ldquo;essência&rdquo; do touro foi alguém quem decidiu</li><li><a href="#caso-bone-azul">Boné azul</a>: uma frase banal que vira declaração de lado</li></ul></details>
+                <h3>Greimas e Floch</h3>
+                <details id="conceito-veridiccao"><summary><strong>Ser e parecer</strong>: a verdade como efeito do discurso: mentira, segredo. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-o-mesmo-suco-outro-copo">Payless e a falsa Palessi</a>: parecia grife e não era</li><li><a href="#caso-a-parodia-do-poder">Prada</a>: a mentira à vista de quem chega perto</li></ul></details>
+                <details id="conceito-querer"><summary><strong>Querer, poder e destinador</strong>: quem deseja, quem pode e quem faz o outro querer. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-a-idade-como-assinatura">Itaú e Bmg</a>: a criança quer e não pode; o adulto pode</li><li><a href="#caso-a-tocha-que-era-cigarro">Tochas da liberdade</a>: quem convocou a marcha ficou escondido</li></ul></details>
+                <details id="conceito-plastica"><summary><strong>Forma que também significa</strong>: a mensagem plástica e a relação semissimbólica. <span class="indice-n">2 entradas</span></summary><ul><li><a href="#caso-pollock-e-rothko">Pollock e Rothko</a>: a forma aberta contra o contorno fechado</li><li><a href="#caso-mudar-ou-reforcar-a-cara">Oreo e Coca-Cola</a>: quadrado, fita e vermelho seguram o sentido</li></ul></details>
+                <h3>Saussure e McCracken</h3>
+                <details id="conceito-saussure"><summary><strong>O signo na língua</strong>: a letra distingue, mas sozinha não significa. <span class="indice-n">1 entrada</span></summary><ul><li><a href="#caso-a-letra-que-virou-teatro">Royal Albert Hall datilografado</a>: a letra que perde o som e vira traço</li></ul></details>
+                <details id="conceito-mccracken"><summary><strong>Transferência de sentido</strong>: a celebridade empresta ao produto o que acumulou. <span class="indice-n">1 entrada</span></summary><ul><li><a href="#caso-a-parodia-do-poder">Prada</a>: os papéis que o ator leva para a roupa</li></ul></details>
+            </section>
 
             <section class="grupo" id="pares">
                 <h2>Pares para ler lado a lado</h2>
@@ -811,6 +878,10 @@
             chips.appendChild(b);
         });
         busca.addEventListener('input', filtrar);
+        document.querySelectorAll('.indice a').forEach(a => a.addEventListener('click', () => {
+            busca.value = '';
+            chips.querySelector('.chip').click();
+        }));
         const topo = document.getElementById('back-to-top');
         window.addEventListener('scroll', () => { topo.classList.toggle('show', window.pageYOffset > 300); });
         topo.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
