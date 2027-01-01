@@ -473,7 +473,7 @@
             <p class="subtitle">Um mapa de onde encontrar dados confiáveis, verificar o que circula e transformar números em reportagem.</p>
             <div class="meta" style="margin-bottom: 0.6rem;"><strong>Artur Araújo</strong> · Jornalismo e Mídia Digital, PUC-Campinas<br>Atualizado sexta-feira, 1º de janeiro de 2027 · revisão 42
             </div>
-            <div class="revisao-nota"><strong>Nesta revisão:</strong> a <strong>Marinha</strong> entra na Seção 24, junto das fontes sobre acidentes de trânsito, com três cartões: os <strong>acidentes de navegação</strong>, com séries anuais e planilhas caso a caso desde 2022; os <strong>dados abertos</strong> sobre embarcações, habilitações e aquaviários; e a <strong>Diretoria de Portos e Costas</strong>, com vistorias de navios, plataformas de petróleo e as contas do fundo do ensino marítimo. O guia não tinha fonte sobre navegação. As páginas foram abertas em 1º de janeiro de 2027.</div>
+            <div class="revisao-nota"><strong>Nesta revisão:</strong> a <strong>Marinha</strong> entra na Seção 3, no bloco novo Mar, Rios e Portos, com três cartões: os <strong>acidentes de navegação</strong>, com séries anuais e planilhas caso a caso desde 2022; os <strong>dados abertos</strong> sobre embarcações, habilitações e aquaviários; e a <strong>Diretoria de Portos e Costas</strong>, com vistorias de navios, plataformas de petróleo e as contas do fundo do ensino marítimo. O guia não tinha fonte sobre navegação. As páginas foram abertas em 1º de janeiro de 2027.</div>
             <details class="revisao-historico">
                 <summary>Revisões anteriores</summary>
                 <p><strong>Revisão 41 · 31 de dezembro de 2026.</strong> o <strong><a href="#p16-1">percurso 16.1</a></strong>, sobre preço contra inflação, ganha três alertas: dividir em vez de subtrair, casar a janela da inflação com a da comparação e dizer qual índice foi usado. O exemplo das figurinhas da Copa passa a trazer a variação real.</p>
@@ -1261,6 +1261,25 @@
                             <a target="_blank" rel="noopener noreferrer" href="https://geo.anm.gov.br/portal-economia-mineral" class="source-url">geo.anm.gov.br/portal-economia-mineral</a>
                             <div class="source-name">ANM, Portal de Minerais Críticos e Estratégicos (MCE 360)</div>
                             <div class="source-desc">Portal lançado pela Agência Nacional de Mineração em 14 de outubro de 2026, com dados econômicos e geoespaciais de projetos em desenvolvimento ou produção mineral, a partir do Anuário Mineral Brasileiro, dos Relatórios Anuais de Lavra e da Dipem. Permite consultar vínculos de emprego por estado, município e substância (129.423 em 2025, segundo a ANM), além de remuneração mediana e perfil dos trabalhadores. Ressalva: não foi confirmado se há download em planilha, e as bases ainda estão sendo incorporadas.</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; font-weight: 600;">Mar, Rios e Portos</h3>
+                    <div class="sources-grid">
+                        <div class="source-card">
+                            <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/acidentes-de-navegacao2" class="source-url">marinha.mil.br/dpc · acidentes de navegação</a>
+                            <div class="source-name">Acidentes de Navegação, estatísticas e planilhas (Marinha, DPC)</div>
+                            <div class="source-desc">Acidentes com lanchas, barcos, motos aquáticas e navios em mar, rio e represa, com mortos, feridos e desaparecidos. Os quadros trazem as séries anuais (mortes desde 1999, acidentes desde 2000), por distrito naval e tipo de embarcação. As planilhas, de 2022 em diante, listam caso a caso: data, local, causa e vítimas. Serve para mostrar se um acidente é exceção ou rotina e para achar outros casos no mesmo rio, represa ou trecho de costa. Arquivos em PDF; o ano em curso vai até a data impressa na capa do quadro.</div>
+                        </div>
+                        <div class="source-card">
+                            <a target="_blank" rel="noopener noreferrer" href="https://dados.gov.br/dados/organizacoes/visualizar/marinha-do-brasil" class="source-url">dados.gov.br · Marinha do Brasil</a>
+                            <div class="source-name">Embarcações, habilitações e aquaviários (Marinha, dados abertos)</div>
+                            <div class="source-desc">Dez conjuntos da Marinha no Portal de Dados Abertos. O de <a target="_blank" rel="noopener noreferrer" href="https://dados.gov.br/dados/conjuntos-dados/embarcacoes">embarcações de esporte e recreio</a> traz a frota cadastrada por ano, de 2012 a 2025, distrito naval e tipo, em CSV: é o número que permite passar do total de acidentes para a taxa. Há também carteiras de amador emitidas por ano e aquaviários ativos por categoria. Se a lista aparecer vazia, recarregue a página.</div>
+                        </div>
+                        <div class="source-card">
+                            <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/" class="source-url">marinha.mil.br/dpc</a>
+                            <div class="source-name">Diretoria de Portos e Costas: navios, plataformas e contas (Marinha)</div>
+                            <div class="source-desc">Quatro páginas para apurar porto, petróleo e dinheiro público: <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/vistoria-de-condicao">vistorias de navios graneleiros</a> com 18 anos ou mais, com listas de validados e não validados; <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/distribuicao-plataformas-petroleo-bacias">plataformas de petróleo por bacia</a>; <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/fundo-desenvolvimento-epm">balanços do fundo do ensino profissional marítimo</a>, desde 2020; e <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/transparencia-dpc">editais e contratos</a> da diretoria. Arquivos em PDF.</div>
                         </div>
                     </div>
                 </section>
@@ -4999,21 +5018,6 @@ with open(caminho, encoding="latin-1") as f:  # confirme a codificação do arqu
                             <a target="_blank" rel="noopener noreferrer" href="https://www.seguranca.mg.gov.br/index.php/component/sppagebuilder/page/289" class="source-url">seguranca.mg.gov.br · painel de sinistros</a>
                             <div class="source-name">Painel de Sinistro de Trânsito de Minas Gerais (Sejusp-MG)</div>
                             <div class="source-desc">Painel, manual de metodologia e base para baixar, com os sinistros registrados em Minas Gerais desde 2015: vítimas, veículos, endereço e condições da via. Leia o manual antes de comparar: só conta como vítima fatal quem morreu no momento do sinistro, e não quem morreu depois, no hospital.</div>
-                        </div>
-                        <div class="source-card">
-                            <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/acidentes-de-navegacao2" class="source-url">marinha.mil.br/dpc · acidentes de navegação</a>
-                            <div class="source-name">Acidentes de Navegação, estatísticas e planilhas (Marinha, DPC)</div>
-                            <div class="source-desc">Acidentes com lanchas, barcos, motos aquáticas e navios em mar, rio e represa, com mortos, feridos e desaparecidos. Os quadros trazem as séries anuais (mortes desde 1999, acidentes desde 2000), por distrito naval e tipo de embarcação. As planilhas, de 2022 em diante, listam caso a caso: data, local, causa e vítimas. Serve para mostrar se um acidente é exceção ou rotina e para achar outros casos no mesmo rio, represa ou trecho de costa. Arquivos em PDF; o ano em curso vai até a data impressa na capa do quadro.</div>
-                        </div>
-                        <div class="source-card">
-                            <a target="_blank" rel="noopener noreferrer" href="https://dados.gov.br/dados/organizacoes/visualizar/marinha-do-brasil" class="source-url">dados.gov.br · Marinha do Brasil</a>
-                            <div class="source-name">Embarcações, habilitações e aquaviários (Marinha, dados abertos)</div>
-                            <div class="source-desc">Dez conjuntos da Marinha no Portal de Dados Abertos. O de <a target="_blank" rel="noopener noreferrer" href="https://dados.gov.br/dados/conjuntos-dados/embarcacoes">embarcações de esporte e recreio</a> traz a frota cadastrada por ano, de 2012 a 2025, distrito naval e tipo, em CSV: é o número que permite passar do total de acidentes para a taxa. Há também carteiras de amador emitidas por ano e aquaviários ativos por categoria. Se a lista aparecer vazia, recarregue a página.</div>
-                        </div>
-                        <div class="source-card">
-                            <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/" class="source-url">marinha.mil.br/dpc</a>
-                            <div class="source-name">Diretoria de Portos e Costas: navios, plataformas e contas (Marinha)</div>
-                            <div class="source-desc">Quatro páginas para apurar porto, petróleo e dinheiro público: <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/vistoria-de-condicao">vistorias de navios graneleiros</a> com 18 anos ou mais, com listas de validados e não validados; <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/distribuicao-plataformas-petroleo-bacias">plataformas de petróleo por bacia</a>; <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/fundo-desenvolvimento-epm">balanços do fundo do ensino profissional marítimo</a>, desde 2020; e <a target="_blank" rel="noopener noreferrer" href="https://www.marinha.mil.br/dpc/transparencia-dpc">editais e contratos</a> da diretoria. Arquivos em PDF.</div>
                         </div>
                         <div class="source-card">
                             <a target="_blank" rel="noopener noreferrer" href="https://ijsn.es.gov.br/" class="source-url">ijsn.es.gov.br</a>
